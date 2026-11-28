@@ -199,6 +199,8 @@ uv run .claude/lyric-analyst/render_profile.py analyses/<slug>.md --lookup
 - **Photo:** the Wikipedia lead image (with Commons author and licence for the caption), falling back to the Spotify artist photo. It's embedded in the HTML, so the file is self-contained.
 - **YouTube:** the top search result per song, with its title stored as `youtube_title`.
 
+The profile's **"Play all" player** (an embedded YouTube queue, plus an "Open as a YouTube playlist" link) is built from these `youtube` links in corpus order. A wrong match therefore ends up in the listening queue, and a song without a video is left out of it.
+
 After it runs, **check the JSON**. Every `youtube_title` should plausibly be that song by that artist. Wrong match (a cover, a different song with the same title): replace `youtube` with the right URL from a `WebSearch` on `youtube.com`, or delete it to get a YouTube search link. Wrong photo (a namesake, an album cover): set `image.url` to a better photo, then re-run **without** `--lookup`. If `uv` is missing, use `pip install markdown` and `python3` instead.
 
 Re-run the renderer (without `--lookup`) any time you edit the Markdown, so the HTML never drifts from the report.

@@ -196,9 +196,56 @@ def btn(url, label, icon, cls, title=None):
     return f'<a class="btn {cls}" href="{esc(url)}" target="_blank" rel="noopener"{t}>{ICON[icon]}{esc(label)}</a>'
 
 
+def video_id(url):
+    m = re.search(r"(?:watch\?v=|youtu\.be/|/embed/)([\w-]{11})", url or "")
+    return m.group(1) if m else None
+
+
+def play_all_url(ids):
+    """No-login YouTube link that opens all videos as one temporary playlist."""
+    return "https://www.youtube.com/watch_videos?video_ids=" + ",".join(ids) if ids else ""
+
+
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>'
+
+
+def render_player(songs):
+    """Embedded YouTube player + queue that plays every analysed song in order."""
+    queue = [(i, s, video_id(s.get("youtube"))) for i, s in enumerate(songs)]
+    queue = [(i, s, v) for i, s, v in queue if v]
+    if not queue:
+        return "", {}
+    ids = [v for _, _, v in queue]
+    qmap = {i: q for q, (i, _, _) in enumerate(queue)}
+    items = "".join(
+        f'<li><button type="button" data-play="{q}"><span class="qn">{i + 1:02d}</span>'
+        f'<span class="qt">{esc(s["title"])}<small>{esc(" · ".join(x for x in [s.get("project"), str(s.get("year") or "")] if x))}</small></span>'
+        f'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></li>'
+        for q, (i, s, _) in enumerate(queue))
+    missing = len(songs) - len(queue)
+    note = f" · {missing} song{'s' if missing != 1 else ''} without a video {'are' if missing != 1 else 'is'} left out" if missing else ""
+    html_ = f"""
+    <div class="player" id="player" data-ids='{esc(json.dumps(ids))}'>
+      <div class="screen">
+        <div id="yt-frame"></div>
+        <a class="play-big" href="{esc(play_all_url(ids))}" target="_blank" rel="noopener" data-play="0">
+          <span class="pb-icon">{PLAY_SVG}</span>
+          <span class="pb-text">Play all {len(ids)} songs<small>in order, right here</small></span>
+        </a>
+      </div>
+      <div class="queue-wrap">
+        <p class="queue-head">Queue</p>
+        <ol class="queue">{items}</ol>
+      </div>
+      <p class="player-foot"><a href="{esc(play_all_url(ids))}" target="_blank" rel="noopener">{ICON['youtube']}Open as a YouTube playlist</a><span>Plays the YouTube links below{note}.</span></p>
+    </div>"""
+    return html_, qmap
+
+
 def render_songs(songs):
     if not songs:
         return ""
+    player_html, qmap = render_player(songs)
     cards = []
     for i, s in enumerate(songs, 1):
         sp_kind = s.get("spotify_kind", "track")
@@ -209,13 +256,18 @@ def render_songs(songs):
         sub = " · ".join(x for x in [s.get("project"), str(s.get("year") or "")] if x)
         part = f'<p class="part">{esc(s["part"])}</p>' if s.get("part") else ""
         note = f'<p class="note">{esc(s["note"])}</p>' if s.get("note") else ""
+        q = qmap.get(i - 1)
+        play = (f'<button type="button" class="btn pl" data-play="{q}">{PLAY_SVG}Play here</button>'
+                if q is not None else "")
+        dq = f' data-q="{q}"' if q is not None else ""
         cards.append(f"""
-      <li class="song">
+      <li class="song"{dq}>
         <span class="num">{i:02d}</span>
         <div class="song-main">
           <h3>{esc(s['title'])}</h3>
           <p class="sub">{esc(sub)}</p>{part}{note}
           <div class="btns">
+            {play}
             {btn(s.get('spotify'), sp_label, 'spotify', 'sp')}
             {btn(yt, yt_label, 'youtube', 'yt', s.get('youtube_title'))}
             {btn(s.get('genius'), 'Lyrics & annotations', 'genius', 'gn')}
@@ -224,7 +276,7 @@ def render_songs(songs):
       </li>""")
     return f"""
   <section class="listen" id="listen">
-    <h2>Listen: the songs analysed</h2>
+    <h2>Listen: the songs analysed</h2>{player_html}
     <ol class="songs">{''.join(cards)}
     </ol>
   </section>"""
@@ -264,6 +316,10 @@ def render(data, md_text, img_cache=None):
     links = data.get("links", {})
     link_btns = " ".join(btn(links[k], LINK_LABELS[k][0], LINK_LABELS[k][1], "hero-btn " + LINK_LABELS[k][1])
                          for k in LINK_LABELS if links.get(k))
+    ids = [v for v in (video_id(x.get("youtube")) for x in data.get("songs", [])) if v]
+    if ids:
+        link_btns = (f'<a class="btn play-all" href="{esc(play_all_url(ids))}" target="_blank" rel="noopener" '
+                     f'data-play="0">{PLAY_SVG}Play all {len(ids)} songs</a> ') + link_btns
     stats = "".join(f'<div class="stat"><b>{esc(s["value"])}</b><span>{esc(s["label"])}</span></div>'
                     for s in data.get("stats", []))
     tags = "".join(f"<span class=\"tag\">{esc(t)}</span>" for t in data.get("tags", []))
@@ -278,8 +334,116 @@ def render(data, md_text, img_cache=None):
         scope=esc(scope), tags=tags, thesis=thesis_html, photo=photo, link_btns=link_btns,
         stats=f'<div class="stats">{stats}</div>' if stats else "",
         meta=f'<ul class="meta">{meta_html}</ul>' if meta_html else "",
-        songs=songs_html, body=body_html, toc=toc, generated=esc(generated))
+        songs=songs_html, body=body_html, player_css=PLAYER_CSS, player_js=PLAYER_JS, toc=toc, generated=esc(generated))
 
+
+
+PLAYER_CSS = """
+/* player */
+.btn.play-all { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+.btn.play-all:hover { background: #f3cd82; color: #000; }
+.btn.play-all svg { color: #000; }
+.btn.pl { color: var(--accent); border-color: rgba(227,180,90,.35); cursor: pointer; }
+.btn.pl svg { color: var(--accent); }
+.btn.pl:hover { border-color: var(--accent); background: rgba(227,180,90,.08); }
+.player { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr); gap: 0; margin: 0 0 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; scroll-margin-top: 24px; }
+.screen { position: relative; aspect-ratio: 16/9; background: #050506; border-right: 1px solid var(--line); }
+.screen #yt-frame, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.play-big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; text-decoration: none; color: var(--text);
+  background: radial-gradient(closest-side, rgba(227,180,90,.14), transparent 75%); }
+.player.on .play-big { display: none; }
+.pb-icon { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); color: #000; display: grid; place-items: center;
+  box-shadow: 0 0 0 10px rgba(227,180,90,.12); transition: transform .15s, box-shadow .15s; }
+.pb-icon svg { width: 34px; height: 34px; margin-left: 4px; }
+.play-big:hover .pb-icon { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(227,180,90,.16); }
+.pb-text { font: 600 24px/1.2 var(--serif); }
+.pb-text small { display: block; font: 12px var(--mono); color: var(--muted); letter-spacing: .04em; margin-top: 4px; }
+.queue-wrap { display: flex; flex-direction: column; min-height: 0; contain: size; }  /* row height = video height */
+.player .queue-head { margin: 0; padding: 12px 16px; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); }
+.queue { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; flex: 1; max-width: none; }
+.queue li { margin: 0; }
+.queue button { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 12px; align-items: center; padding: 8px 16px; cursor: pointer; }
+.queue button:hover { background: var(--surface-2); }
+.queue button:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.qn { font: 12px var(--mono); color: var(--faint); width: 20px; flex: none; }
+.qt { flex: 1; min-width: 0; font-size: 14px; color: #d6d2cb; line-height: 1.3; }
+.qt small { display: block; font: 11px var(--mono); color: var(--faint); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue button.now { background: rgba(227,180,90,.08); }
+.queue button.now .qt { color: var(--accent); }
+.queue button.now .qn { color: var(--accent); }
+.eq { display: none; gap: 2px; align-items: flex-end; height: 14px; }
+.queue button.now .eq { display: inline-flex; }
+.eq i { width: 3px; background: var(--accent); animation: eq 1s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
+.player.paused .eq i { animation-play-state: paused; }
+@keyframes eq { 0%,100% { height: 4px; } 50% { height: 14px; } }
+.player-foot { grid-column: 1 / -1; margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 13px; color: var(--faint); max-width: none; }
+.player-foot a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 500; }
+.player-foot a svg { width: 16px; height: 16px; color: var(--yt); }
+.song.now { border-color: var(--accent); }
+@media (max-width: 900px) {
+  .player { grid-template-columns: 1fr; }
+  .screen { border-right: 0; border-bottom: 1px solid var(--line); }
+  .queue-wrap { contain: none; }
+  .queue { max-height: 260px; }
+  .pb-icon { width: 60px; height: 60px; } .pb-icon svg { width: 26px; height: 26px; }
+  .pb-text { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
+"""
+
+PLAYER_JS = """
+(() => {
+  const box = document.getElementById('player');
+  if (!box) return;
+  const ids = JSON.parse(box.dataset.ids);
+  const qBtns = [...box.querySelectorAll('.queue button')];
+  const cards = [...document.querySelectorAll('.song[data-q]')];
+  let player = null, ready = false, pending = 0;
+  const mark = i => {
+    qBtns.forEach((b, j) => b.classList.toggle('now', j === i));
+    cards.forEach(c => c.classList.toggle('now', c.dataset.q === String(i)));
+    const b = qBtns[i];
+    if (b) { const q = b.closest('.queue'); const off = b.getBoundingClientRect().top - q.getBoundingClientRect().top + q.scrollTop; q.scrollTo({ top: off - q.clientHeight / 2 + b.clientHeight / 2, behavior: 'smooth' }); }
+  };
+  const make = () => {
+    player = new YT.Player('yt-frame', {
+      host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+      playerVars: { rel: 0, playsinline: 1, autoplay: 1, modestbranding: 1 },
+      events: {
+        onReady: e => { ready = true; e.target.loadPlaylist(ids, pending); mark(pending); },
+        onStateChange: e => {
+          const k = e.target.getPlaylistIndex(); if (k >= 0) mark(k);
+          box.classList.toggle('paused', e.data !== YT.PlayerState.PLAYING);
+        },
+        onError: e => setTimeout(() => e.target.nextVideo(), 800)   // unplayable/blocked video: skip it
+      }
+    });
+  };
+  const start = i => {
+    pending = i;
+    mark(i);
+    if (ready) { player.playVideoAt(i); return; }
+    if (player) return;
+    box.classList.add('on');
+    if (window.YT && window.YT.Player) return make();
+    window.onYouTubeIframeAPIReady = make;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { window.open(box.querySelector('.play-big').href, '_blank'); box.classList.remove('on'); };
+    document.head.appendChild(s);
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-play]');
+    if (!b) return;
+    e.preventDefault();
+    start(Number(b.dataset.play) || 0);
+    const r = box.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+"""
 
 TEMPLATE = """<!doctype html>
 <html lang="en">
@@ -406,6 +570,7 @@ tbody tr:hover td {{ background: #0f0f13; }}
 .song .btn {{ font-size: 12px; padding: 4px 10px 4px 8px; }}
 .song .btn svg {{ width: 14px; height: 14px; }}
 
+{player_css}
 footer {{ border-top: 1px solid var(--line); color: var(--faint); font: 12px var(--mono); text-align: center; padding: 28px 16px 40px; }}
 
 @media (max-width: 900px) {{
@@ -469,6 +634,7 @@ footer {{ border-top: 1px solid var(--line); color: var(--faint); font: 12px var
   map.forEach((_, id) => {{ const el = document.getElementById(id); if (el) obs.observe(el); }});
 }})();
 </script>
+<script>{player_js}</script>
 </body>
 </html>
 """
