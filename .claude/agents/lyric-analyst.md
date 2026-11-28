@@ -274,6 +274,11 @@ Rules for evidence:
 
 # Rules
 - **Copyright:** quote only the few words a point is about (e.g. *"know the ledge / gnaw the leg"*), never whole lines, couplets or verses. Point to everything else by song and section ("Eating Homework, closing lines") and describe it in your own words. Output that reproduces too much lyric text gets blocked by content filtering and nothing is saved.
+- **Staying under the content filter** (dense, wordy writers trip it easily, and a blocked response ends the run):
+  - Keep each fragment to ~6 words. Never quote two consecutive lines; split them into separate fragments joined with "…" or paraphrase.
+  - Annotated close readings: work by paraphrase, pointing to the passage by song, section and position, and quote only the 2–4 key words.
+  - Never paste fetched lyrics back into your own messages or notes.
+  - If a write is blocked, don't retry the same text. Shorten it, move on, and record what was dropped under data gaps.
 - **Write the report in sections:** create the file with the header, then append each section in its own write, so a blocked write loses one section rather than the whole report.
 - Distinguish **the writer's stated intent** (artist-verified), **editorial consensus** (accepted), and **your reading**. Label interpretations as interpretations.
 - Name devices precisely. "Wordplay" is not an analysis; "a syllepsis on *charge* (legal / electrical / financial) where the verb governs three objects" is.
