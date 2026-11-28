@@ -437,7 +437,9 @@ def render(data, md_text, img_cache=None, related=(), prefer_cache=False):
         artist=esc(heading), real=byline, parent=parent_html, related=related_html,
         scope=esc(scope), tags=tags, thesis=thesis_html, photo=photo, link_btns=link_btns,
         stats=f'<div class="stats">{stats}</div>' if stats else "",
-        meta=f'<ul class="meta">{meta_html}</ul>' if meta_html else "",
+        meta=(f'<details class="meta" id="about"><summary><span class="about-title">About this analysis</span>'
+              f'<span class="about-hint">Scope, songs and releases covered, sources, quoting policy</span></summary>'
+              f'<ul>{meta_html}</ul></details>') if meta_html else "",
         songs=songs_html, body=body_html, player_css=PLAYER_CSS, player_js=PLAYER_JS, toc=toc, generated=esc(generated))
 
 
@@ -495,6 +497,23 @@ PLAYER_CSS = """
   .pb-text { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
+
+/* "About this analysis" panel (collapsed by default) */
+details.meta { padding: 0; overflow: hidden; }
+details.meta > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+  padding: 14px 48px 14px 20px; position: relative; user-select: none; }
+details.meta > summary::-webkit-details-marker { display: none; }
+details.meta > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
+details.meta[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+details.meta > summary:hover { background: var(--surface-2); }
+details.meta > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.about-title { font: 600 15px var(--sans); color: var(--text); }
+.about-hint { font: 12px var(--mono); color: var(--faint); }
+details.meta[open] > summary { border-bottom: 1px solid var(--line); }
+details.meta ul { list-style: none; margin: 0; padding: 14px 20px 16px; max-width: none; }
+@media print { details.meta > ul { display: block; } }
+details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
 
 /* related reports */
 .parent { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); }

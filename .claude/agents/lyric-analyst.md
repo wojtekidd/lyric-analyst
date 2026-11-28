@@ -256,7 +256,7 @@ git push
 A short summary, both file paths (`.md` and `.html`) and the live profile URL (`https://wojtekidd.github.io/lyric-analyst/analyses/<slug>.html`), plus any links you couldn't find. Confirm that the renderer's output included the `wrote …/index.html` line (the main page was updated) and that the push succeeded.
 
 Report structure:
-1. **Header** — song/artist, writers, release, sources consulted, and a three-sentence thesis: *what this writer's craft is fundamentally built on*. (Album/song mode: what this record's craft is built on.)
+1. **Header** — song/artist, writers, release, sources consulted, and a three-sentence thesis: *what this writer's craft is fundamentally built on*. (Album/song mode: what this record's craft is built on.) Write the header facts as bold-label lines right under the title (`**Mode:** …`, `**Writer:** …`, `**Releases covered:** …`, `**Sources consulted:** …`, `**Quotation policy:** …`). On the HTML page they become the collapsible "About this analysis" panel, closed by default.
 1b. **Album background and reception** (album mode) or **Song background** (song mode). See Scope modes.
 2. **Artist summary** — territory, main themes, main reference sources, inspirations (stated vs. inferred), worldview & signature, evolution. See "Artist summary" above.
 3. **Context & provenance**

@@ -177,6 +177,42 @@ tbody tr:hover td { background: #0f0f13; }
 }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
 
+/* "About this analysis" panel (collapsed by default) */
+details.meta { padding: 0; overflow: hidden; }
+details.meta > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+  padding: 14px 48px 14px 20px; position: relative; user-select: none; }
+details.meta > summary::-webkit-details-marker { display: none; }
+details.meta > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
+details.meta[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+details.meta > summary:hover { background: var(--surface-2); }
+details.meta > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.about-title { font: 600 15px var(--sans); color: var(--text); }
+.about-hint { font: 12px var(--mono); color: var(--faint); }
+details.meta[open] > summary { border-bottom: 1px solid var(--line); }
+details.meta ul { list-style: none; margin: 0; padding: 14px 20px 16px; max-width: none; }
+@media print { details.meta > ul { display: block; } }
+details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
+
+/* related reports */
+.parent { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); }
+.parent a { color: var(--accent); }
+.btn.deep { border-color: rgba(227,180,90,.4); color: var(--accent); }
+.btn.deep:hover { border-color: var(--accent); background: rgba(227,180,90,.08); color: var(--accent); }
+.related { margin-bottom: 56px; }
+.rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.rel { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; transition: border-color .15s, transform .15s; }
+.rel:hover { border-color: var(--line-2); border-left-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+.rel.artist { border-left-color: #f3cd82; }
+.rel.song { border-left-color: #9b8bd6; }
+.rel-kind { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.rel.song .rel-kind { color: #b3a6e6; }
+.rel-title { font: 600 21px/1.2 var(--serif); }
+.rel-thesis { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.rel-go { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: var(--accent); }
+.portrait.cover img { aspect-ratio: 1; filter: none; }
+
 /* toolkit moves */
 .toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
 .toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
@@ -255,7 +291,8 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 <li><a href="#sources">Sources</a></li>
   </ol></nav>
   <main>
-    <ul class="meta"><li><strong>Mode:</strong> artist / lyricist profile</li><li><strong>Sources consulted:</strong> Genius lyrics and annotations (editor-accepted and community), Genius artist bio, interviews in The Quietus, The Believer and NPR (see Sources).</li><li><strong>Quotation policy:</strong> lyrics are quoted only a few words at a time; everything else is pointed to by song and section.</li></ul>
+    <details class="meta" id="about"><summary><span class="about-title">About this analysis</span><span class="about-hint">Scope, songs and releases covered, sources, quoting policy</span></summary><ul><li><strong>Mode:</strong> artist / lyricist profile</li><li><strong>Sources consulted:</strong> Genius lyrics and annotations (editor-accepted and community), Genius artist bio, interviews in The Quietus, The Believer and NPR (see Sources).</li><li><strong>Quotation policy:</strong> lyrics are quoted only a few words at a time; everything else is pointed to by song and section.</li></ul></details>
+    
     
   <section class="listen" id="listen">
     <h2>Listen: the songs analysed</h2>
