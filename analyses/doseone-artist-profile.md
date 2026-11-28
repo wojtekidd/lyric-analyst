@@ -315,20 +315,291 @@ Lines are described, with only the key words quoted.
 
 ## Reverse-engineered toolkit
 
-Moves you can use when writing, each drawn from the songs above.
+Twelve moves you can use when writing, each taken apart and shown at work in several songs. Quotes are kept to a few words; the song and section point to the full text on Genius.
 
-1. **Take the idiom literally.** Pick a dead phrase about your theme ("sell out", "jump the gun") and write the scene where it physically happens. *(Son of a Gun; The Mercury Craze)*
-2. **Hide a second phrase inside a sound.** Look for phrases that sound like other words (*know the ledge* / *knowledge*; *U's and E's* / *use and ease*). Put the plain image on the surface and the argument underneath. *(The Deadener)*
-3. **Turn the part of speech.** Use an adjective as a verb (*smalled*) or a noun as a verb (*Gun'd*) at the moment of most pressure. One coinage per verse is enough to make the language feel re-made. *(The Mercury Craze; Gungeon)*
-4. **Let the list argue.** Gather the official facts your subject was taught, or the names that share a fate, and stack them without comment. Choose items whose juxtaposition makes the claim. *(Eating Homework; Son of a Gun)*
-5. **Copy the voice of power, then break it with one wrong word.** Write a straight fire drill, ad or news recap, and change one phrase so it becomes absurd or sinister (*"under the age of death"*). *(Eating Homework; The Mercury Craze)*
-6. **Frame the chaos with one tender object.** Open and close on the same small, personal thing, so it holds everything in between. *(Eating Homework's silver ring)*
-7. **Stutter or spell to act it out.** When the speaker breaks, break the word: repeat a consonant, spell it out, cut it off. *(The Mercury Craze; Son of a Gun)*
-8. **Shift the scale.** Set a human authority next to an animal or deep-time image to shrink it. *(Eating Homework's horseshoe crab; Rapping4Money's pre-Cambrian earth)*
-9. **Build a mask and keep it.** Invent a named, allegorical figure for your own situation, and bring it back across songs until it becomes an emblem. *(Hour Hero Yes; the striped skull)*
-10. **Open the word itself.** Look inside your key word for a smaller word (*death* holds *eat*) and build the opening on it. Close by refusing a rhyme the ear expects. *(Death Major)*
-11. **Pack the body.** Instead of describing grief, inventory the body as luggage (jar, hatbox, sock) and name the one thing worth keeping. *(Superman On Ice)*
-12. **Clash registers.** Put a formal word (*countenance*, *proprietor*) right beside a slang form (*done did*, *If'n*), so the voice is both at once. *(Apt. A; The Mercury Craze; The Deadener)*
+| # | Move | Where it shows up | Songs |
+|---|---|---|---|
+| 1 | Take the idiom literally | Son of a Gun, The Mercury Craze, The Deadener | 3 |
+| 2 | Hide a second phrase inside a sound | The Deadener, The Scarecrow Speaks, Son of a Gun, Death Major | 4 |
+| 3 | Turn the part of speech | The Mercury Craze, Enter the Gungeon, Superman On Ice, Death Major | 4 |
+| 4 | Let the list argue | Eating Homework, Son of a Gun, Enter the Gungeon, Rapping4Money | 4 |
+| 5 | Copy the voice of power, then break it | Eating Homework, The Mercury Craze, F.K.O., The Deadener | 4 |
+| 6 | Frame the chaos with one tender object | Eating Homework, Superman On Ice, Apt. A (1), Death Major | 4 |
+| 7 | Stutter, spell or cut the word to act it out | The Mercury Craze, Son of a Gun, Enter the Gungeon, Death Major, Eating Homework | 5 |
+| 8 | Shift the scale | Eating Homework, Rapping4Money, Superman On Ice, The Deadener, Death Major | 5 |
+| 9 | Build a mask and keep it | The Mercury Craze, Apt. A (1), The Deadener, Superman On Ice | 4 |
+| 10 | Open the word itself | Death Major, The Mercury Craze, Enter the Gungeon, Son of a Gun | 4 |
+| 11 | Pack the body | Superman On Ice, The Mercury Craze, Apt. A (1), The Deadener | 4 |
+| 12 | Clash registers | Apt. A (1), The Mercury Craze, The Deadener, Eating Homework, Rapping4Money | 5 |
+
+### 1. Take the idiom literally
+
+**The move.** Find a dead phrase that already sits on your subject ("jump the gun", "all the rage", "the latest craze") and stage the scene in which it physically happens. The reader gets the cliché and its literal meaning at the same moment, and the gap between the two is the argument.
+
+**Evidence**
+
+- *"Joan of Arc jumped the gun"* (**Son of a Gun**, bridge): "acted too soon" becomes "was shot". Every martyr in the roll call is reduced to the same idiom, so the cliché turns into an obituary.
+- *"became the latest craze"* (**The Mercury Craze**, verse 2): a fashion phrase applied to a man's rare blood. Being in demand literally means being harvested.
+- *"your blood were then all the rage"* (**The Mercury Craze**, bridge 2): *rage* still carries its old meaning of fury, so the trend phrase turns violent.
+- *"Looking gift horse in the mouth / Not pulling the knife out"* (**The Deadener**, verse 1): the proverb is followed straight away by a literal blade left in while you *"cook, clean"*. Suffering a gift becomes living with a wound.
+- *"Bull in a china shop on my sobriety"* (**The Deadener**, bridge): the idiom is turned inward; the fragile shop is his own sobriety.
+
+**How to do it**
+
+1. List five idioms that already belong to your topic (money: "cash in", "pay through the nose"…).
+2. Ask what would have to happen for each to be literally true. Pick the one whose literal version is most violent or absurd.
+3. Write that scene in plain, concrete language and don't wink. Let the familiar phrase arrive once, at the end, as if by accident.
+
+**Canon.** Kafka's *The Metamorphosis* is often read as a figure of speech made flesh: the son treated as vermin wakes up as one. Doseone works at the scale of the phrase, not the plot, and repeats the move until the idiom becomes a refrain.
+
+**Try it.** Take "sold out" and write four lines in which someone is actually sold, with a price tag, a buyer and a receipt.
+
+### 2. Hide a second phrase inside a sound
+
+**The move.** Build a line so that, heard aloud, it splits into two phrases (an oronym or homophone). Put the plain image on the surface and the argument underneath, so the listener catches the second meaning a beat late.
+
+**Evidence**
+
+- *"know the ledge and gnaw the leg"* (**The Deadener**, verse 3): *knowledge* is split into "know the ledge", and *know* slides into *gnaw*. Wisdom is the animal chewing its own leg out of a trap.
+- *"confuse U's and E's"* (**The Deadener**, verse 1): heard as "use and ease"; a spelling slip hides the trade-off between being useful and being comfortable.
+- *"phenomen-all-lone"* (**The Scarecrow Speaks**, verse 2): "phenomenal" is broken open to show "all alone" inside it. Praise and isolation in one word.
+- *"Stripped sky, st-striped sky"* (**Son of a Gun**, outro): *stripped* and *striped* differ by one letter; the flag's stripes are heard as a sky stripped bare.
+- *"the guns and the land mortar"* (**Son of a Gun**, verse 3): "land more", "mortar" and, when the line is cut to *"land mort-"*, the French and Latin *mort* (death).
+
+**How to do it**
+
+1. Say your key word slowly and split it at every syllable break (*knowledge* → know / ledge).
+2. Look for real words in the pieces, then find an image that uses them literally (a ledge, a leg).
+3. Write the line around the image, and keep the hidden word out of it so the ear has to find it.
+
+**Canon.** Mercutio's dying pun in *Romeo and Juliet* III.i (*"ask for me tomorrow, and you shall find me a grave man"*) and the Japanese *kakekotoba*, the pivot word that reads two ways at once. Doseone's version is aural rather than written: it lives in the split between syllables.
+
+**Try it.** Find a hidden phrase inside "therapist", "understand" or "infinite", and write a couplet where the surface image uses only the pieces.
+
+### 3. Turn the part of speech
+
+**The move.** At the point of most pressure, force a word into the wrong grammatical slot: adjective to verb, noun to verb, verb to noun. The broken grammar makes the language feel newly made and packs a whole clause into one word.
+
+**Evidence**
+
+- *"not starved but smalled"* (**The Mercury Craze**, verse 1): *small* becomes a verb. He isn't hungry; he has been made small, and the swap from the expected *starved* makes the point.
+- *"He Gun'd it up Gungeon down"* (**Enter the Gungeon**, bridge): the noun *gun* (and the game's title) is conjugated, like "messed it up", "shot it down".
+- *"Dead 'em and down"* (**Enter the Gungeon**, bridge): *dead* as a transitive verb, the killing done by grammar.
+- *"Body the floor"* (**Enter the Gungeon**, verse 1): street slang (*to body* = to kill) folded into an image of bodies on the floor.
+- *"Nosdam's skull been predatored"* (**Superman On Ice**, verse 3): *predator* turned into a passive verb, so a friend's head has been hunted.
+- *"It's an eat on us"* (**Death Major**, opening): *eat* used as a noun, like "it's on us"; death treats us to a meal in which we are the meal.
+
+**How to do it**
+
+1. Find the strongest noun or adjective in your verse.
+2. Make it act: add *-ed* or *'d*, or give it an object ("she pianoed the hallway").
+3. Use only one per verse and place it where the emotion peaks, or it reads as a tic.
+
+**Canon.** Shakespeare's functional shift: *"He words me, girls, he words me"* (*Antony and Cleopatra* V.ii), where *words* means "talks me round". Doseone uses the same device with hip-hop slang (*body*, *dead 'em*) as its second source.
+
+**Try it.** Rewrite "I felt very lonely in the city" in five words or fewer using one noun-as-verb ("The city islanded me").
+
+### 4. Let the list argue
+
+**The move.** Stack items that belong to one official system (curriculum, history, an arsenal, a résumé) and add no comment. The juxtaposition makes the claim. Put one item in the list that doesn't belong, and the whole system shows its seams.
+
+**Evidence**
+
+- *"George Washington, Woodrow Wilson, Baton Rouge"* (**Eating Homework**, stanza 3): presidents and a state capital in one breath. To the test, every fact is the same size.
+- *"Out damn spot", p.e.m.d.a.s.* (**Eating Homework**, stanza 3): Lady Macbeth's guilt next to a maths mnemonic. Murder becomes something to memorise.
+- *"mr., dr., police, fire, space man"* (**Eating Homework**, stanza 7): the careers-day list runs on into *"president of the united states"*, the child's future as a multiple-choice form.
+- *"2Pac and Biggie jumped the gun"* (**Son of a Gun**, bridge): rap martyrs are filed next to Caesar, Christ and Gandhi. The roll call levels them all into one history of being shot.
+- *"The Tangler, Beretta, Shotgun Full of Hate"* (**Enter the Gungeon**, verse 3): a real gun brand among the game's joke weapons, an epic catalogue of arms.
+- *"I ain't rappin for pity"* (**Rapping4Money**, verse 2 coda): a list of refusals (God, pity, profits, chicks) that leaves the real motive unsaid.
+
+**How to do it**
+
+1. Pick a system that has its own official list (a syllabus, a menu, a casualty list, a résumé).
+2. Write ten items from it, then cut to the five whose neighbours make each other strange.
+3. Hide one intruder that is personal or sinister, and end the list on a hanging fragment rather than a summary.
+
+**Canon.** Homer's Catalogue of Ships (*Iliad* II) and Whitman's catalogues in *Song of Myself*. Whitman's lists include everything to celebrate it; Doseone's include everything to show that the system flattens it.
+
+**Try it.** Write a list of eight things a job application asks for, and slip one human need into the middle without comment.
+
+### 5. Copy the voice of power, then break it
+
+**The move.** Reproduce an institutional genre exactly (fire drill, report card, ad, election, MC call) so the listener recognises it. Then swap in one wrong word, so the official voice gives away what it really means.
+
+**Evidence**
+
+- *"quietly and in an orderly fashion"* (**Eating Homework**, stanza 6): a word-perfect fire drill dropped into a poem about school. The instruction is left whole, so obedience sounds like the curriculum's real lesson.
+- *"Acting on behalf of our sponsors"* (**Eating Homework**, stanza 4): school board, church and state speak in one voice, and the word *sponsors* reveals who pays.
+- *"Apt above average in kind of...well"* (**Eating Homework**, stanza 4): the report-card voice falters mid-sentence and hands over to the child's *"unicorn"*.
+- *"under the age of death"* (**The Mercury Craze**, outro): the ad's small print ("not suitable for users under the age of 18") with one number replaced by *death*.
+- *"pin poked per neck votes"* (**F.K.O.**, verse 1): the language of tallying votes applied to pins pushed into the necks of miniature dogs.
+- *"Party people put your hands together / For the Deadener"* (**The Deadener**, hook): the old-school MC's welcome used to introduce numbness itself.
+
+**How to do it**
+
+1. Choose a genre with fixed phrasing: terms and conditions, a safety card, a press release, a hype-man call.
+2. Write it straight for two or three lines, in its own rhythm.
+3. Change one word (the number, the product, the guest of honour) so it becomes absurd or sinister, and keep going in the same calm tone.
+
+**Canon.** Auden's *"The Unknown Citizen"*, a life written as a state report. Doseone uses the same deadpan bureaucratic frame, but he breaks it from inside with one wrong word instead of keeping it perfect for the whole poem.
+
+**Try it.** Write a four-line airline safety announcement for grief.
+
+### 6. Frame the chaos with one tender object
+
+**The move.** Open and close on a small personal object, ideally with the same words both times, so that everything noisy in between is held inside it. The return makes the object carry the feeling the song never states.
+
+**Evidence**
+
+- *"the beautiful silver ring my mother gave me"* (**Eating Homework**, first and last stanza): the curriculum chaos is bracketed by the ring. The end adds *"a knot in a boarded up window"*, a small private view of the *"curriculum monsters"*.
+- *"the single hard marble of art"* (**Superman On Ice**, closing lines): after a verse that empties the body into containers, the song ends on one small object worth keeping, *"there it is kept"*.
+- *"the waxy palms it's kept soft in"* (**Apt. A (1)**, Doseone's first verse): a face kept soft in cupped hands. The tender object here is the self, guarded before the cynical verses that follow.
+- *"nothing to give you but these days"* (**Death Major**, closing): after a song about mortality's machinery, the gift is reduced to the plainest thing left: time.
+
+**How to do it**
+
+1. Choose one object a reader could hold in one hand and that someone gave you or that you keep.
+2. Put it in the first two lines with a precise detail (*silver*, *my mother gave me*).
+3. Return to it word for word at the end, with one new detail that shows what the middle cost.
+
+**Canon.** Browning's *"My Last Duchess"* opens on a painting and closes on a bronze Neptune, art objects that hold a murder between them. It's ring composition, as in Homer. Doseone's frames are personal rather than collected: a ring, a marble, cupped hands.
+
+**Try it.** Write a 12-line poem about a stressful week that begins and ends with the same mug.
+
+### 7. Stutter, spell or cut the word to act it out
+
+**The move.** When the speaker breaks, break the word: repeat a consonant, spell it out, cut it off mid-syllable, or leave a familiar sequence unfinished. The form performs the feeling instead of naming it.
+
+**Evidence**
+
+- *"his one and only b-b-body bag"* (**The Mercury Craze**, verse 1): the stutter falls on *body*, the thing he's about to lose.
+- *"B-L-O-O-D / B-L"* (**The Mercury Craze**, bridge 1): spelled out like a brand name and then cut back to two letters, so the product stops halfway.
+- *"the land mort-"* (**Son of a Gun**, verse 3): four times the full line, then the fifth is cut on *mort* (death), and the speaker trails into *"um, did a little"*.
+- *"bullet- Bullet through roof"* (**Enter the Gungeon**, verse 1): the repeat sounds like recoil.
+- *"d-d-did t-t-to have that heart attack"* (**Death Major**, late verse): the rhythm itself seizes at the words *heart attack*.
+- *"a-e-i-o-u and sometimes..."* (**Eating Homework**, stanza 3): the rote rhyme stops before *y*. On our reading, the missing letter is the question *why*.
+
+**How to do it**
+
+1. Find the single word where the speaker is most afraid or most pressured.
+2. Choose one breakage that fits the feeling: a stutter for fear, spelling for commodification, a cut-off for death.
+3. Use it once, and leave every word around it clean.
+
+**Canon.** Lear's *"Never, never, never, never, never"* (*King Lear* V.iii), grief carried by repetition, and Dickinson's dashes that stop a line mid-thought. Doseone takes the device down to the letter and the syllable.
+
+**Try it.** Write two lines about a phone call with bad news in which one word is spelled out and left incomplete.
+
+### 8. Shift the scale
+
+**The move.** Put a human authority or ambition beside an animal or a deep-time image, so that it shrinks. The jump in scale is the joke and also the argument.
+
+**Evidence**
+
+- *"closer to the horseshoe crab than say...Jupiter"* (**Eating Homework**, stanza 2): God measured against a living fossil and a planet, and the fossil wins.
+- *"Galapagan sea turtles line up to enter the building"* (**Eating Homework**, stanza 5): pupils seen as a herd of ancient animals going through evolution's school gate.
+- *"death vertex and pre-Cambrian earth"* (**Rapping4Money**, verse 2): the only things *"perf"* (perfect) are death and the planet before life.
+- *"some sort of succulent or larvae"* (**Superman On Ice**, verse 3): an artist who would rather have been a plant or a grub than a person with a career.
+- *"Like zoo lion when it finish / Eatin' keeper"* (**The Deadener**, verse 4): reinvention as an animal that has eaten its keeper.
+- *"You got no one ape"* (**Death Major**, middle verse): evolution named as the debt you owe for your bones, without a god to thank.
+
+**How to do it**
+
+1. Name the authority in your song: a boss, a parent, a god, a career.
+2. Pick one animal or geological image far bigger or older (a whale, the Cambrian) or far smaller and stranger (a horseshoe crab, a larva).
+3. Set them side by side in one line using a plain comparative ("closer to… than…"), and don't explain it.
+
+**Canon.** Swift's *Gulliver's Travels*, where Lilliput and Brobdingnag judge human pride by resizing it, and the mock-heroic in Pope's *The Rape of the Lock*. Doseone uses biology and deep time where Swift used size.
+
+**Try it.** Compare your landlord to an animal that predates the dinosaurs, in one line.
+
+### 9. Build a mask and keep it
+
+**The move.** Invent a named or emblematic figure for your own situation and narrate it in the third or second person. Bring it back across songs until it works like a signature.
+
+**Evidence**
+
+- *"When last we left him Hour Hero Yes"* (**The Mercury Craze**, verse 1): a serial-story opening ("when last we left our hero") gives the alter ego an existing saga.
+- *"ungrateful velcro skulled boy"* (**Apt. A (1)**, "A Touching Story" verse): a fairy-tale epithet for the self, with *"the life-sized sacked marionette"* as his look-alike double.
+- *"Just make sure my skull gets striped"* (**The Deadener**, chorus): the striped skull, a personal emblem carried across projects, is the one thing he keeps back from the devil.
+- *"You borrowed the camera from Why?"* (**Superman On Ice**, verse 2): self-portrait in the second person, naming real collaborators so the mask is also a diary.
+- *"No grand inquisitor myself"* (**The Scarecrow Speaks**, verse 2): the early persona defined by refusing a mask (Dostoevsky's Inquisitor), an early sign of the habit.
+
+**How to do it**
+
+1. Name your situation as a character: a title plus one odd physical detail (velcro skull, striped skull).
+2. Tell its story in the third or second person, as if it were a recurring comic.
+3. Bring the emblem back in later songs without re-explaining it, so it builds meaning across the body of work.
+
+**Canon.** Browning's dramatic monologues and, closer still, Fernando Pessoa's heteronyms (Caeiro, Reis, Campos), full poets the author wore as masks. Doseone's masks are emblems more than full personas, but they accumulate the same way.
+
+**Try it.** Invent a name and one physical oddity for the version of yourself that shows up at work, and write four lines about it in the third person.
+
+### 10. Open the word itself
+
+**The move.** Treat the key word as an object with parts. Find the smaller word inside, spell it, strip it back to its root, and when the ear expects a rhyme, refuse it.
+
+**Evidence**
+
+- *"You can't take the eat out of death"* (**Death Major**, opening): *death* contains *eat*, and the song builds a theology on the anagram. *"That spelling is fixed"* makes the claim about language itself.
+- *"Nothing rhymes with death"* (**Death Major**, last line): it ends on a refused rhyme, a statement that is also a formal act.
+- *"B-L-O-O-D"* (**The Mercury Craze**, bridge 1): the word is spelled until it becomes a logo.
+- *"Enter the Gungeon / Enter the Gun"* (**Enter the Gungeon**, chorus): the portmanteau (gun + dungeon) is cut back to its root on every pass.
+- *"land mort-"* (**Son of a Gun**, verse 3): *mortar* is opened to reveal *mort*.
+
+**How to do it**
+
+1. Write your central word in capitals and list every smaller word hidden in it.
+2. Build the opening line on the most surprising one.
+3. Close the song on a line that would rhyme with the key word, but doesn't.
+
+**Canon.** George Herbert's *"Jesu"* (the broken name read as *"I ease you"*) and his *"Denial"*, whose stanzas refuse to rhyme until the last one. Doseone applies the same devotional word-surgery to death instead of God.
+
+**Try it.** Find the word hidden in "heartbreak" or "together" and write an opening line built only on it.
+
+### 11. Pack the body
+
+**The move.** Instead of describing grief or burnout, inventory the body as luggage: organs in containers, blood bottled, the self as a parcel. Then name the one thing worth keeping.
+
+**Evidence**
+
+- *"your head in a jar or vase in a van on tour"* (**Superman On Ice**, verse 3): touring as a cargo of body parts.
+- *"Your guts clumped like dung in a sturdy hatbox"* (**Superman On Ice**, verse 3): the anti-blazon goes on with *"a clean sock"* for the heart and *"a bag of milk"* for the whole self.
+- *"Old red tide to be glassed"* (**The Mercury Craze**, verse 3): your own blood, swapped out and kept in a jar by the hospital bed as a souvenir.
+- *"he's losing poet by the gallon"* (**Apt. A (1)**, "A Touching Story" verse): poetry measured like a bodily fluid, with *"spare the gauze"* refusing the bandage.
+- *"Skin and inner light"* (**The Deadener**, chorus): the body is itemised as payment to the devil, everything except the striped skull.
+
+**How to do it**
+
+1. List the body parts tied to the feeling (heart, guts, blood, head).
+2. Give each one a domestic container (jar, hatbox, sock, freezer bag).
+3. End by naming the one object that is kept, and where.
+
+**Canon.** The Renaissance blazon catalogued a beloved's body to praise it. Shakespeare's Sonnet 130 (*"My mistress' eyes are nothing like the sun"*) mocks it. Doseone's anti-blazon catalogues his own body to show how it is used up.
+
+**Try it.** Write five lines that pack your exhausted self for a move: what goes in which box.
+
+### 12. Clash registers
+
+**The move.** Put a formal or Latinate word right beside slang or a dialect form, so the voice is educated and street at once and neither register wins.
+
+**Evidence**
+
+- *"tuition for my countenance"* (**Apt. A (1)**, part 2, verse 3): high diction for the cost of a face, followed later by *"Jerk... wackoff slumped"*.
+- *"sole proprietor of that priceless red wet"* (**The Mercury Craze**, verse 2): a legal title for the owner of a slangy *red wet*.
+- *"a really, really rather serious spread"* (**The Mercury Craze**, verse 1): the English upper-class intensifier *rather* stacked on teenage *really, really*.
+- *"If'n ya gotta unsettle and realize"* (**The Deadener**, verse 1): a rural contraction for a philosophical turn; elsewhere *"Unflinching integrity thug"* (verse 2) pairs a virtue with street slang.
+- *"standardized rigamaroling"* (**Eating Homework**, stanza 2): the test-maker's adjective welded to a folk word turned verb.
+- *"Ain't nothin perf"* (**Rapping4Money**, verse 2): clipped slang for *perfect* just before the geological *"pre-Cambrian"*.
+
+**How to do it**
+
+1. Pick a line's key noun phrase.
+2. Put the most formal word you can justify in front of it (*proprietor*, *countenance*, *tuition*), and the most local word you can after it (*red wet*, *thug*, *if'n*).
+3. Do it once or twice a verse, at moments of self-description, so the clash says something about who is speaking.
+
+**Canon.** Byron's *Don Juan*, which rhymes Latinate words with colloquial ones (*"intellectual"* with *"hen-pecked you all"*), and Eliot's *"Prufrock"*. Doseone moves between the lecture hall and the cypher inside a single phrase rather than a rhyme pair.
+
+**Try it.** Describe your morning commute in one sentence that contains both "henceforth" and "finna".
 
 ## Lineage
 

@@ -177,6 +177,28 @@ tbody tr:hover td { background: #0f0f13; }
 }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
 
+/* toolkit moves */
+.toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
+.toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
+.toolkit .move p, .toolkit .move ul, .toolkit .move ol { max-width: none; }
+.toolkit .lead { font-size: 16.5px; color: #e2ded7; }
+.toolkit .label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 22px 0 10px; }
+.toolkit .evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.toolkit .evidence li { margin: 0; padding: 11px 16px; background: var(--surface-2); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 14.5px; line-height: 1.55; color: #c9c5bd; }
+.toolkit .evidence li > em:first-child { display: block; font: italic 400 18px/1.4 var(--serif); color: #f3dca8; margin-bottom: 3px; }
+.toolkit .evidence li strong { color: var(--text); font-weight: 600; }
+.toolkit .how { padding-left: 1.4em; margin: 0; }
+.toolkit .how li { margin: .35em 0; padding-left: .2em; }
+.toolkit .how li::marker { color: var(--accent); font: 500 13px var(--mono); }
+.toolkit .canon { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.toolkit .canon strong { color: var(--text); }
+.toolkit .try { margin: 14px 0 0; padding: 12px 16px; background: rgba(227,180,90,.08); border: 1px solid rgba(227,180,90,.22); border-radius: 8px; font-size: 14.5px; color: #e9dcc0; }
+.toolkit .try strong { color: var(--accent); }
+@media (max-width: 900px) {
+  .toolkit .move { padding: 20px 18px 18px; }
+  .toolkit .evidence li > em:first-child { font-size: 17px; }
+}
+
 footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(--mono); text-align: center; padding: 28px 16px 40px; }
 
 @media (max-width: 900px) {
@@ -1014,23 +1036,314 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 <li><strong>The writer's instruments.</strong> Pulling his face from <em>"waxy palms"</em>: the accepted annotation reads this as wax tablets and palm-leaf manuscripts, the oldest writing surfaces. The writer's frustration is set inside the history of writing.</li>
 <li><strong>The industrial turn.</strong> In his next verse, <em>"cave drawings gone automated"</em> names the whole arc from first art to mass production in four words, with him as its product.</li>
 </ul>
-<h2 id="reverse-engineered-toolkit">Reverse-engineered toolkit</h2>
-<p>Moves you can use when writing, each drawn from the songs above.</p>
-<ol>
-<li><strong>Take the idiom literally.</strong> Pick a dead phrase about your theme ("sell out", "jump the gun") and write the scene where it physically happens. <em>(Son of a Gun; The Mercury Craze)</em></li>
-<li><strong>Hide a second phrase inside a sound.</strong> Look for phrases that sound like other words (<em>know the ledge</em> / <em>knowledge</em>; <em>U's and E's</em> / <em>use and ease</em>). Put the plain image on the surface and the argument underneath. <em>(The Deadener)</em></li>
-<li><strong>Turn the part of speech.</strong> Use an adjective as a verb (<em>smalled</em>) or a noun as a verb (<em>Gun'd</em>) at the moment of most pressure. One coinage per verse is enough to make the language feel re-made. <em>(The Mercury Craze; Gungeon)</em></li>
-<li><strong>Let the list argue.</strong> Gather the official facts your subject was taught, or the names that share a fate, and stack them without comment. Choose items whose juxtaposition makes the claim. <em>(Eating Homework; Son of a Gun)</em></li>
-<li><strong>Copy the voice of power, then break it with one wrong word.</strong> Write a straight fire drill, ad or news recap, and change one phrase so it becomes absurd or sinister (<em>"under the age of death"</em>). <em>(Eating Homework; The Mercury Craze)</em></li>
-<li><strong>Frame the chaos with one tender object.</strong> Open and close on the same small, personal thing, so it holds everything in between. <em>(Eating Homework's silver ring)</em></li>
-<li><strong>Stutter or spell to act it out.</strong> When the speaker breaks, break the word: repeat a consonant, spell it out, cut it off. <em>(The Mercury Craze; Son of a Gun)</em></li>
-<li><strong>Shift the scale.</strong> Set a human authority next to an animal or deep-time image to shrink it. <em>(Eating Homework's horseshoe crab; Rapping4Money's pre-Cambrian earth)</em></li>
-<li><strong>Build a mask and keep it.</strong> Invent a named, allegorical figure for your own situation, and bring it back across songs until it becomes an emblem. <em>(Hour Hero Yes; the striped skull)</em></li>
-<li><strong>Open the word itself.</strong> Look inside your key word for a smaller word (<em>death</em> holds <em>eat</em>) and build the opening on it. Close by refusing a rhyme the ear expects. <em>(Death Major)</em></li>
-<li><strong>Pack the body.</strong> Instead of describing grief, inventory the body as luggage (jar, hatbox, sock) and name the one thing worth keeping. <em>(Superman On Ice)</em></li>
-<li><strong>Clash registers.</strong> Put a formal word (<em>countenance</em>, <em>proprietor</em>) right beside a slang form (<em>done did</em>, <em>If'n</em>), so the voice is both at once. <em>(Apt. A; The Mercury Craze; The Deadener)</em></li>
+<h2 id="reverse-engineered-toolkit">Reverse-engineered toolkit</h2><div class="toolkit">
+<p>Twelve moves you can use when writing, each taken apart and shown at work in several songs. Quotes are kept to a few words; the song and section point to the full text on Genius.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Move</th>
+<th>Where it shows up</th>
+<th>Songs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Take the idiom literally</td>
+<td>Son of a Gun, The Mercury Craze, The Deadener</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hide a second phrase inside a sound</td>
+<td>The Deadener, The Scarecrow Speaks, Son of a Gun, Death Major</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Turn the part of speech</td>
+<td>The Mercury Craze, Enter the Gungeon, Superman On Ice, Death Major</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Let the list argue</td>
+<td>Eating Homework, Son of a Gun, Enter the Gungeon, Rapping4Money</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Copy the voice of power, then break it</td>
+<td>Eating Homework, The Mercury Craze, F.K.O., The Deadener</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Frame the chaos with one tender object</td>
+<td>Eating Homework, Superman On Ice, Apt. A (1), Death Major</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Stutter, spell or cut the word to act it out</td>
+<td>The Mercury Craze, Son of a Gun, Enter the Gungeon, Death Major, Eating Homework</td>
+<td>5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Shift the scale</td>
+<td>Eating Homework, Rapping4Money, Superman On Ice, The Deadener, Death Major</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Build a mask and keep it</td>
+<td>The Mercury Craze, Apt. A (1), The Deadener, Superman On Ice</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Open the word itself</td>
+<td>Death Major, The Mercury Craze, Enter the Gungeon, Son of a Gun</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pack the body</td>
+<td>Superman On Ice, The Mercury Craze, Apt. A (1), The Deadener</td>
+<td>4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Clash registers</td>
+<td>Apt. A (1), The Mercury Craze, The Deadener, Eating Homework, Rapping4Money</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<div class="move"><h3 id="1-take-the-idiom-literally">1. Take the idiom literally</h3>
+<p class="lead"><strong>The move.</strong> Find a dead phrase that already sits on your subject ("jump the gun", "all the rage", "the latest craze") and stage the scene in which it physically happens. The reader gets the cliché and its literal meaning at the same moment, and the gap between the two is the argument.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"Joan of Arc jumped the gun"</em> (<strong>Son of a Gun</strong>, bridge): "acted too soon" becomes "was shot". Every martyr in the roll call is reduced to the same idiom, so the cliché turns into an obituary.</li>
+<li><em>"became the latest craze"</em> (<strong>The Mercury Craze</strong>, verse 2): a fashion phrase applied to a man's rare blood. Being in demand literally means being harvested.</li>
+<li><em>"your blood were then all the rage"</em> (<strong>The Mercury Craze</strong>, bridge 2): <em>rage</em> still carries its old meaning of fury, so the trend phrase turns violent.</li>
+<li><em>"Looking gift horse in the mouth / Not pulling the knife out"</em> (<strong>The Deadener</strong>, verse 1): the proverb is followed straight away by a literal blade left in while you <em>"cook, clean"</em>. Suffering a gift becomes living with a wound.</li>
+<li><em>"Bull in a china shop on my sobriety"</em> (<strong>The Deadener</strong>, bridge): the idiom is turned inward; the fragile shop is his own sobriety.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>List five idioms that already belong to your topic (money: "cash in", "pay through the nose"…).</li>
+<li>Ask what would have to happen for each to be literally true. Pick the one whose literal version is most violent or absurd.</li>
+<li>Write that scene in plain, concrete language and don't wink. Let the familiar phrase arrive once, at the end, as if by accident.</li>
 </ol>
-<h2 id="lineage">Lineage</h2>
+<p class="canon"><strong>Canon.</strong> Kafka's <em>The Metamorphosis</em> is often read as a figure of speech made flesh: the son treated as vermin wakes up as one. Doseone works at the scale of the phrase, not the plot, and repeats the move until the idiom becomes a refrain.</p>
+<p class="try"><strong>Try it.</strong> Take "sold out" and write four lines in which someone is actually sold, with a price tag, a buyer and a receipt.</p>
+</div><div class="move"><h3 id="2-hide-a-second-phrase-inside-a-sound">2. Hide a second phrase inside a sound</h3>
+<p class="lead"><strong>The move.</strong> Build a line so that, heard aloud, it splits into two phrases (an oronym or homophone). Put the plain image on the surface and the argument underneath, so the listener catches the second meaning a beat late.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"know the ledge and gnaw the leg"</em> (<strong>The Deadener</strong>, verse 3): <em>knowledge</em> is split into "know the ledge", and <em>know</em> slides into <em>gnaw</em>. Wisdom is the animal chewing its own leg out of a trap.</li>
+<li><em>"confuse U's and E's"</em> (<strong>The Deadener</strong>, verse 1): heard as "use and ease"; a spelling slip hides the trade-off between being useful and being comfortable.</li>
+<li><em>"phenomen-all-lone"</em> (<strong>The Scarecrow Speaks</strong>, verse 2): "phenomenal" is broken open to show "all alone" inside it. Praise and isolation in one word.</li>
+<li><em>"Stripped sky, st-striped sky"</em> (<strong>Son of a Gun</strong>, outro): <em>stripped</em> and <em>striped</em> differ by one letter; the flag's stripes are heard as a sky stripped bare.</li>
+<li><em>"the guns and the land mortar"</em> (<strong>Son of a Gun</strong>, verse 3): "land more", "mortar" and, when the line is cut to <em>"land mort-"</em>, the French and Latin <em>mort</em> (death).</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Say your key word slowly and split it at every syllable break (<em>knowledge</em> → know / ledge).</li>
+<li>Look for real words in the pieces, then find an image that uses them literally (a ledge, a leg).</li>
+<li>Write the line around the image, and keep the hidden word out of it so the ear has to find it.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Mercutio's dying pun in <em>Romeo and Juliet</em> III.i (<em>"ask for me tomorrow, and you shall find me a grave man"</em>) and the Japanese <em>kakekotoba</em>, the pivot word that reads two ways at once. Doseone's version is aural rather than written: it lives in the split between syllables.</p>
+<p class="try"><strong>Try it.</strong> Find a hidden phrase inside "therapist", "understand" or "infinite", and write a couplet where the surface image uses only the pieces.</p>
+</div><div class="move"><h3 id="3-turn-the-part-of-speech">3. Turn the part of speech</h3>
+<p class="lead"><strong>The move.</strong> At the point of most pressure, force a word into the wrong grammatical slot: adjective to verb, noun to verb, verb to noun. The broken grammar makes the language feel newly made and packs a whole clause into one word.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"not starved but smalled"</em> (<strong>The Mercury Craze</strong>, verse 1): <em>small</em> becomes a verb. He isn't hungry; he has been made small, and the swap from the expected <em>starved</em> makes the point.</li>
+<li><em>"He Gun'd it up Gungeon down"</em> (<strong>Enter the Gungeon</strong>, bridge): the noun <em>gun</em> (and the game's title) is conjugated, like "messed it up", "shot it down".</li>
+<li><em>"Dead 'em and down"</em> (<strong>Enter the Gungeon</strong>, bridge): <em>dead</em> as a transitive verb, the killing done by grammar.</li>
+<li><em>"Body the floor"</em> (<strong>Enter the Gungeon</strong>, verse 1): street slang (<em>to body</em> = to kill) folded into an image of bodies on the floor.</li>
+<li><em>"Nosdam's skull been predatored"</em> (<strong>Superman On Ice</strong>, verse 3): <em>predator</em> turned into a passive verb, so a friend's head has been hunted.</li>
+<li><em>"It's an eat on us"</em> (<strong>Death Major</strong>, opening): <em>eat</em> used as a noun, like "it's on us"; death treats us to a meal in which we are the meal.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Find the strongest noun or adjective in your verse.</li>
+<li>Make it act: add <em>-ed</em> or <em>'d</em>, or give it an object ("she pianoed the hallway").</li>
+<li>Use only one per verse and place it where the emotion peaks, or it reads as a tic.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Shakespeare's functional shift: <em>"He words me, girls, he words me"</em> (<em>Antony and Cleopatra</em> V.ii), where <em>words</em> means "talks me round". Doseone uses the same device with hip-hop slang (<em>body</em>, <em>dead 'em</em>) as its second source.</p>
+<p class="try"><strong>Try it.</strong> Rewrite "I felt very lonely in the city" in five words or fewer using one noun-as-verb ("The city islanded me").</p>
+</div><div class="move"><h3 id="4-let-the-list-argue">4. Let the list argue</h3>
+<p class="lead"><strong>The move.</strong> Stack items that belong to one official system (curriculum, history, an arsenal, a résumé) and add no comment. The juxtaposition makes the claim. Put one item in the list that doesn't belong, and the whole system shows its seams.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"George Washington, Woodrow Wilson, Baton Rouge"</em> (<strong>Eating Homework</strong>, stanza 3): presidents and a state capital in one breath. To the test, every fact is the same size.</li>
+<li><em>"Out damn spot", p.e.m.d.a.s.</em> (<strong>Eating Homework</strong>, stanza 3): Lady Macbeth's guilt next to a maths mnemonic. Murder becomes something to memorise.</li>
+<li><em>"mr., dr., police, fire, space man"</em> (<strong>Eating Homework</strong>, stanza 7): the careers-day list runs on into <em>"president of the united states"</em>, the child's future as a multiple-choice form.</li>
+<li><em>"2Pac and Biggie jumped the gun"</em> (<strong>Son of a Gun</strong>, bridge): rap martyrs are filed next to Caesar, Christ and Gandhi. The roll call levels them all into one history of being shot.</li>
+<li><em>"The Tangler, Beretta, Shotgun Full of Hate"</em> (<strong>Enter the Gungeon</strong>, verse 3): a real gun brand among the game's joke weapons, an epic catalogue of arms.</li>
+<li><em>"I ain't rappin for pity"</em> (<strong>Rapping4Money</strong>, verse 2 coda): a list of refusals (God, pity, profits, chicks) that leaves the real motive unsaid.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Pick a system that has its own official list (a syllabus, a menu, a casualty list, a résumé).</li>
+<li>Write ten items from it, then cut to the five whose neighbours make each other strange.</li>
+<li>Hide one intruder that is personal or sinister, and end the list on a hanging fragment rather than a summary.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Homer's Catalogue of Ships (<em>Iliad</em> II) and Whitman's catalogues in <em>Song of Myself</em>. Whitman's lists include everything to celebrate it; Doseone's include everything to show that the system flattens it.</p>
+<p class="try"><strong>Try it.</strong> Write a list of eight things a job application asks for, and slip one human need into the middle without comment.</p>
+</div><div class="move"><h3 id="5-copy-the-voice-of-power-then-break-it">5. Copy the voice of power, then break it</h3>
+<p class="lead"><strong>The move.</strong> Reproduce an institutional genre exactly (fire drill, report card, ad, election, MC call) so the listener recognises it. Then swap in one wrong word, so the official voice gives away what it really means.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"quietly and in an orderly fashion"</em> (<strong>Eating Homework</strong>, stanza 6): a word-perfect fire drill dropped into a poem about school. The instruction is left whole, so obedience sounds like the curriculum's real lesson.</li>
+<li><em>"Acting on behalf of our sponsors"</em> (<strong>Eating Homework</strong>, stanza 4): school board, church and state speak in one voice, and the word <em>sponsors</em> reveals who pays.</li>
+<li><em>"Apt above average in kind of...well"</em> (<strong>Eating Homework</strong>, stanza 4): the report-card voice falters mid-sentence and hands over to the child's <em>"unicorn"</em>.</li>
+<li><em>"under the age of death"</em> (<strong>The Mercury Craze</strong>, outro): the ad's small print ("not suitable for users under the age of 18") with one number replaced by <em>death</em>.</li>
+<li><em>"pin poked per neck votes"</em> (<strong>F.K.O.</strong>, verse 1): the language of tallying votes applied to pins pushed into the necks of miniature dogs.</li>
+<li><em>"Party people put your hands together / For the Deadener"</em> (<strong>The Deadener</strong>, hook): the old-school MC's welcome used to introduce numbness itself.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Choose a genre with fixed phrasing: terms and conditions, a safety card, a press release, a hype-man call.</li>
+<li>Write it straight for two or three lines, in its own rhythm.</li>
+<li>Change one word (the number, the product, the guest of honour) so it becomes absurd or sinister, and keep going in the same calm tone.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Auden's <em>"The Unknown Citizen"</em>, a life written as a state report. Doseone uses the same deadpan bureaucratic frame, but he breaks it from inside with one wrong word instead of keeping it perfect for the whole poem.</p>
+<p class="try"><strong>Try it.</strong> Write a four-line airline safety announcement for grief.</p>
+</div><div class="move"><h3 id="6-frame-the-chaos-with-one-tender-object">6. Frame the chaos with one tender object</h3>
+<p class="lead"><strong>The move.</strong> Open and close on a small personal object, ideally with the same words both times, so that everything noisy in between is held inside it. The return makes the object carry the feeling the song never states.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"the beautiful silver ring my mother gave me"</em> (<strong>Eating Homework</strong>, first and last stanza): the curriculum chaos is bracketed by the ring. The end adds <em>"a knot in a boarded up window"</em>, a small private view of the <em>"curriculum monsters"</em>.</li>
+<li><em>"the single hard marble of art"</em> (<strong>Superman On Ice</strong>, closing lines): after a verse that empties the body into containers, the song ends on one small object worth keeping, <em>"there it is kept"</em>.</li>
+<li><em>"the waxy palms it's kept soft in"</em> (<strong>Apt. A (1)</strong>, Doseone's first verse): a face kept soft in cupped hands. The tender object here is the self, guarded before the cynical verses that follow.</li>
+<li><em>"nothing to give you but these days"</em> (<strong>Death Major</strong>, closing): after a song about mortality's machinery, the gift is reduced to the plainest thing left: time.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Choose one object a reader could hold in one hand and that someone gave you or that you keep.</li>
+<li>Put it in the first two lines with a precise detail (<em>silver</em>, <em>my mother gave me</em>).</li>
+<li>Return to it word for word at the end, with one new detail that shows what the middle cost.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Browning's <em>"My Last Duchess"</em> opens on a painting and closes on a bronze Neptune, art objects that hold a murder between them. It's ring composition, as in Homer. Doseone's frames are personal rather than collected: a ring, a marble, cupped hands.</p>
+<p class="try"><strong>Try it.</strong> Write a 12-line poem about a stressful week that begins and ends with the same mug.</p>
+</div><div class="move"><h3 id="7-stutter-spell-or-cut-the-word-to-act-it-out">7. Stutter, spell or cut the word to act it out</h3>
+<p class="lead"><strong>The move.</strong> When the speaker breaks, break the word: repeat a consonant, spell it out, cut it off mid-syllable, or leave a familiar sequence unfinished. The form performs the feeling instead of naming it.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"his one and only b-b-body bag"</em> (<strong>The Mercury Craze</strong>, verse 1): the stutter falls on <em>body</em>, the thing he's about to lose.</li>
+<li><em>"B-L-O-O-D / B-L"</em> (<strong>The Mercury Craze</strong>, bridge 1): spelled out like a brand name and then cut back to two letters, so the product stops halfway.</li>
+<li><em>"the land mort-"</em> (<strong>Son of a Gun</strong>, verse 3): four times the full line, then the fifth is cut on <em>mort</em> (death), and the speaker trails into <em>"um, did a little"</em>.</li>
+<li><em>"bullet- Bullet through roof"</em> (<strong>Enter the Gungeon</strong>, verse 1): the repeat sounds like recoil.</li>
+<li><em>"d-d-did t-t-to have that heart attack"</em> (<strong>Death Major</strong>, late verse): the rhythm itself seizes at the words <em>heart attack</em>.</li>
+<li><em>"a-e-i-o-u and sometimes..."</em> (<strong>Eating Homework</strong>, stanza 3): the rote rhyme stops before <em>y</em>. On our reading, the missing letter is the question <em>why</em>.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Find the single word where the speaker is most afraid or most pressured.</li>
+<li>Choose one breakage that fits the feeling: a stutter for fear, spelling for commodification, a cut-off for death.</li>
+<li>Use it once, and leave every word around it clean.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Lear's <em>"Never, never, never, never, never"</em> (<em>King Lear</em> V.iii), grief carried by repetition, and Dickinson's dashes that stop a line mid-thought. Doseone takes the device down to the letter and the syllable.</p>
+<p class="try"><strong>Try it.</strong> Write two lines about a phone call with bad news in which one word is spelled out and left incomplete.</p>
+</div><div class="move"><h3 id="8-shift-the-scale">8. Shift the scale</h3>
+<p class="lead"><strong>The move.</strong> Put a human authority or ambition beside an animal or a deep-time image, so that it shrinks. The jump in scale is the joke and also the argument.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"closer to the horseshoe crab than say...Jupiter"</em> (<strong>Eating Homework</strong>, stanza 2): God measured against a living fossil and a planet, and the fossil wins.</li>
+<li><em>"Galapagan sea turtles line up to enter the building"</em> (<strong>Eating Homework</strong>, stanza 5): pupils seen as a herd of ancient animals going through evolution's school gate.</li>
+<li><em>"death vertex and pre-Cambrian earth"</em> (<strong>Rapping4Money</strong>, verse 2): the only things <em>"perf"</em> (perfect) are death and the planet before life.</li>
+<li><em>"some sort of succulent or larvae"</em> (<strong>Superman On Ice</strong>, verse 3): an artist who would rather have been a plant or a grub than a person with a career.</li>
+<li><em>"Like zoo lion when it finish / Eatin' keeper"</em> (<strong>The Deadener</strong>, verse 4): reinvention as an animal that has eaten its keeper.</li>
+<li><em>"You got no one ape"</em> (<strong>Death Major</strong>, middle verse): evolution named as the debt you owe for your bones, without a god to thank.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Name the authority in your song: a boss, a parent, a god, a career.</li>
+<li>Pick one animal or geological image far bigger or older (a whale, the Cambrian) or far smaller and stranger (a horseshoe crab, a larva).</li>
+<li>Set them side by side in one line using a plain comparative ("closer to… than…"), and don't explain it.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Swift's <em>Gulliver's Travels</em>, where Lilliput and Brobdingnag judge human pride by resizing it, and the mock-heroic in Pope's <em>The Rape of the Lock</em>. Doseone uses biology and deep time where Swift used size.</p>
+<p class="try"><strong>Try it.</strong> Compare your landlord to an animal that predates the dinosaurs, in one line.</p>
+</div><div class="move"><h3 id="9-build-a-mask-and-keep-it">9. Build a mask and keep it</h3>
+<p class="lead"><strong>The move.</strong> Invent a named or emblematic figure for your own situation and narrate it in the third or second person. Bring it back across songs until it works like a signature.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"When last we left him Hour Hero Yes"</em> (<strong>The Mercury Craze</strong>, verse 1): a serial-story opening ("when last we left our hero") gives the alter ego an existing saga.</li>
+<li><em>"ungrateful velcro skulled boy"</em> (<strong>Apt. A (1)</strong>, "A Touching Story" verse): a fairy-tale epithet for the self, with <em>"the life-sized sacked marionette"</em> as his look-alike double.</li>
+<li><em>"Just make sure my skull gets striped"</em> (<strong>The Deadener</strong>, chorus): the striped skull, a personal emblem carried across projects, is the one thing he keeps back from the devil.</li>
+<li><em>"You borrowed the camera from Why?"</em> (<strong>Superman On Ice</strong>, verse 2): self-portrait in the second person, naming real collaborators so the mask is also a diary.</li>
+<li><em>"No grand inquisitor myself"</em> (<strong>The Scarecrow Speaks</strong>, verse 2): the early persona defined by refusing a mask (Dostoevsky's Inquisitor), an early sign of the habit.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Name your situation as a character: a title plus one odd physical detail (velcro skull, striped skull).</li>
+<li>Tell its story in the third or second person, as if it were a recurring comic.</li>
+<li>Bring the emblem back in later songs without re-explaining it, so it builds meaning across the body of work.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Browning's dramatic monologues and, closer still, Fernando Pessoa's heteronyms (Caeiro, Reis, Campos), full poets the author wore as masks. Doseone's masks are emblems more than full personas, but they accumulate the same way.</p>
+<p class="try"><strong>Try it.</strong> Invent a name and one physical oddity for the version of yourself that shows up at work, and write four lines about it in the third person.</p>
+</div><div class="move"><h3 id="10-open-the-word-itself">10. Open the word itself</h3>
+<p class="lead"><strong>The move.</strong> Treat the key word as an object with parts. Find the smaller word inside, spell it, strip it back to its root, and when the ear expects a rhyme, refuse it.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"You can't take the eat out of death"</em> (<strong>Death Major</strong>, opening): <em>death</em> contains <em>eat</em>, and the song builds a theology on the anagram. <em>"That spelling is fixed"</em> makes the claim about language itself.</li>
+<li><em>"Nothing rhymes with death"</em> (<strong>Death Major</strong>, last line): it ends on a refused rhyme, a statement that is also a formal act.</li>
+<li><em>"B-L-O-O-D"</em> (<strong>The Mercury Craze</strong>, bridge 1): the word is spelled until it becomes a logo.</li>
+<li><em>"Enter the Gungeon / Enter the Gun"</em> (<strong>Enter the Gungeon</strong>, chorus): the portmanteau (gun + dungeon) is cut back to its root on every pass.</li>
+<li><em>"land mort-"</em> (<strong>Son of a Gun</strong>, verse 3): <em>mortar</em> is opened to reveal <em>mort</em>.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Write your central word in capitals and list every smaller word hidden in it.</li>
+<li>Build the opening line on the most surprising one.</li>
+<li>Close the song on a line that would rhyme with the key word, but doesn't.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> George Herbert's <em>"Jesu"</em> (the broken name read as <em>"I ease you"</em>) and his <em>"Denial"</em>, whose stanzas refuse to rhyme until the last one. Doseone applies the same devotional word-surgery to death instead of God.</p>
+<p class="try"><strong>Try it.</strong> Find the word hidden in "heartbreak" or "together" and write an opening line built only on it.</p>
+</div><div class="move"><h3 id="11-pack-the-body">11. Pack the body</h3>
+<p class="lead"><strong>The move.</strong> Instead of describing grief or burnout, inventory the body as luggage: organs in containers, blood bottled, the self as a parcel. Then name the one thing worth keeping.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"your head in a jar or vase in a van on tour"</em> (<strong>Superman On Ice</strong>, verse 3): touring as a cargo of body parts.</li>
+<li><em>"Your guts clumped like dung in a sturdy hatbox"</em> (<strong>Superman On Ice</strong>, verse 3): the anti-blazon goes on with <em>"a clean sock"</em> for the heart and <em>"a bag of milk"</em> for the whole self.</li>
+<li><em>"Old red tide to be glassed"</em> (<strong>The Mercury Craze</strong>, verse 3): your own blood, swapped out and kept in a jar by the hospital bed as a souvenir.</li>
+<li><em>"he's losing poet by the gallon"</em> (<strong>Apt. A (1)</strong>, "A Touching Story" verse): poetry measured like a bodily fluid, with <em>"spare the gauze"</em> refusing the bandage.</li>
+<li><em>"Skin and inner light"</em> (<strong>The Deadener</strong>, chorus): the body is itemised as payment to the devil, everything except the striped skull.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>List the body parts tied to the feeling (heart, guts, blood, head).</li>
+<li>Give each one a domestic container (jar, hatbox, sock, freezer bag).</li>
+<li>End by naming the one object that is kept, and where.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> The Renaissance blazon catalogued a beloved's body to praise it. Shakespeare's Sonnet 130 (<em>"My mistress' eyes are nothing like the sun"</em>) mocks it. Doseone's anti-blazon catalogues his own body to show how it is used up.</p>
+<p class="try"><strong>Try it.</strong> Write five lines that pack your exhausted self for a move: what goes in which box.</p>
+</div><div class="move"><h3 id="12-clash-registers">12. Clash registers</h3>
+<p class="lead"><strong>The move.</strong> Put a formal or Latinate word right beside slang or a dialect form, so the voice is educated and street at once and neither register wins.</p>
+<p class="label">Evidence</p>
+<ul class="evidence">
+<li><em>"tuition for my countenance"</em> (<strong>Apt. A (1)</strong>, part 2, verse 3): high diction for the cost of a face, followed later by <em>"Jerk... wackoff slumped"</em>.</li>
+<li><em>"sole proprietor of that priceless red wet"</em> (<strong>The Mercury Craze</strong>, verse 2): a legal title for the owner of a slangy <em>red wet</em>.</li>
+<li><em>"a really, really rather serious spread"</em> (<strong>The Mercury Craze</strong>, verse 1): the English upper-class intensifier <em>rather</em> stacked on teenage <em>really, really</em>.</li>
+<li><em>"If'n ya gotta unsettle and realize"</em> (<strong>The Deadener</strong>, verse 1): a rural contraction for a philosophical turn; elsewhere <em>"Unflinching integrity thug"</em> (verse 2) pairs a virtue with street slang.</li>
+<li><em>"standardized rigamaroling"</em> (<strong>Eating Homework</strong>, stanza 2): the test-maker's adjective welded to a folk word turned verb.</li>
+<li><em>"Ain't nothin perf"</em> (<strong>Rapping4Money</strong>, verse 2): clipped slang for <em>perfect</em> just before the geological <em>"pre-Cambrian"</em>.</li>
+</ul>
+<p class="label">How to do it</p>
+<ol class="how">
+<li>Pick a line's key noun phrase.</li>
+<li>Put the most formal word you can justify in front of it (<em>proprietor</em>, <em>countenance</em>, <em>tuition</em>), and the most local word you can after it (<em>red wet</em>, <em>thug</em>, <em>if'n</em>).</li>
+<li>Do it once or twice a verse, at moments of self-description, so the clash says something about who is speaking.</li>
+</ol>
+<p class="canon"><strong>Canon.</strong> Byron's <em>Don Juan</em>, which rhymes Latinate words with colloquial ones (<em>"intellectual"</em> with <em>"hen-pecked you all"</em>), and Eliot's <em>"Prufrock"</em>. Doseone moves between the lecture hall and the cypher inside a single phrase rather than a rhyme pair.</p>
+<p class="try"><strong>Try it.</strong> Describe your morning commute in one sentence that contains both "henceforth" and "finna".</p>
+</div></div><h2 id="lineage">Lineage</h2>
 <ul>
 <li><strong>Bob Kaufman and the Beats</strong> <em>(stated)</em>: the long improvisatory line, the manifesto voice, and a jazz idea of rhythm. Doseone names <em>Abomunist Manifesto</em> as one of the most influential poems he has read. The Scarecrow sermon and F.K.O.'s run-on sentences are the clearest traces.</li>
 <li><strong>Freestyle Fellowship / P.E.A.C.E., Myka Nyne, Saafir</strong> <em>(stated)</em>: the polyrhythmic, off-grid flow and rhyme density of West Coast abstract rap. This is his musical root, behind the monorhyme chains and stuttered syllables.</li>

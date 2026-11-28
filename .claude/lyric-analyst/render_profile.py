@@ -169,6 +169,25 @@ def md_to_html(text):
                              extension_configs={"toc": {"toc_depth": "2-3"}})
 
 
+def style_toolkit(h):
+    """Turn each move in the toolkit section (h2 id containing 'toolkit') into a card with labelled parts."""
+    m = re.search(r'<h2 id="[^"]*toolkit[^"]*">.*?</h2>', h)
+    if not m:
+        return h
+    end = h.find("<h2", m.end())
+    end = len(h) if end == -1 else end
+    sec = h[m.end():end]
+    parts = re.split(r"(?=<h3)", sec)
+    out = [parts[0]] + [f'<div class="move">{p}</div>' for p in parts[1:]]
+    sec = "".join(out)
+    sec = re.sub(r"<p><strong>Evidence</strong></p>\s*<ul>", '<p class="label">Evidence</p>\n<ul class="evidence">', sec)
+    sec = re.sub(r"<p><strong>How to do it</strong></p>\s*<ol>", '<p class="label">How to do it</p>\n<ol class="how">', sec)
+    sec = sec.replace("<p><strong>The move.</strong>", '<p class="lead"><strong>The move.</strong>')
+    sec = sec.replace("<p><strong>Canon.</strong>", '<p class="canon"><strong>Canon.</strong>')
+    sec = sec.replace("<p><strong>Try it.</strong>", '<p class="try"><strong>Try it.</strong>')
+    return h[:m.end()] + f'<div class="toolkit">{sec}</div>' + h[end:]
+
+
 def wrap_tables(h):
     return re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', h, flags=re.S)
 
@@ -296,7 +315,7 @@ def render(data, md_text, img_cache=None):
     title, meta, thesis_md, body_md = split_report(md_text)
     artist = data.get("artist") or title
     real = data.get("real_name")
-    body_html = wrap_tables(md_to_html(body_md))
+    body_html = style_toolkit(wrap_tables(md_to_html(body_md)))
     thesis_html = md_to_html(data.get("thesis") or thesis_md)
     meta_html = "".join(f"<li>{markdown.markdown(m)[3:-4]}</li>" for m in meta)
 
@@ -391,6 +410,28 @@ PLAYER_CSS = """
   .pb-text { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
+
+/* toolkit moves */
+.toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
+.toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
+.toolkit .move p, .toolkit .move ul, .toolkit .move ol { max-width: none; }
+.toolkit .lead { font-size: 16.5px; color: #e2ded7; }
+.toolkit .label { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 22px 0 10px; }
+.toolkit .evidence { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.toolkit .evidence li { margin: 0; padding: 11px 16px; background: var(--surface-2); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; font-size: 14.5px; line-height: 1.55; color: #c9c5bd; }
+.toolkit .evidence li > em:first-child { display: block; font: italic 400 18px/1.4 var(--serif); color: #f3dca8; margin-bottom: 3px; }
+.toolkit .evidence li strong { color: var(--text); font-weight: 600; }
+.toolkit .how { padding-left: 1.4em; margin: 0; }
+.toolkit .how li { margin: .35em 0; padding-left: .2em; }
+.toolkit .how li::marker { color: var(--accent); font: 500 13px var(--mono); }
+.toolkit .canon { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.toolkit .canon strong { color: var(--text); }
+.toolkit .try { margin: 14px 0 0; padding: 12px 16px; background: rgba(227,180,90,.08); border: 1px solid rgba(227,180,90,.22); border-radius: 8px; font-size: 14.5px; color: #e9dcc0; }
+.toolkit .try strong { color: var(--accent); }
+@media (max-width: 900px) {
+  .toolkit .move { padding: 20px 18px 18px; }
+  .toolkit .evidence li > em:first-child { font-size: 17px; }
+}
 """
 
 PLAYER_JS = """

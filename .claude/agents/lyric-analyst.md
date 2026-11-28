@@ -234,9 +234,43 @@ Report structure:
 4. **Category sections** (only those that are substantive), each as: device → evidence → effect → canonical parallel → lineage note. Use tables for device inventories and rhyme maps where they aid scanning.
 5. **Intertextuality map** — a table: Reference | Source type | Lyric | Transformation | Confidence | Evidence (annotation trust level / link).
 6. **Annotated close reading** — the 2–4 densest passages unpacked line by line.
-7. **Reverse-engineered toolkit** — the writer's techniques restated as reusable craft moves ("Build a metaphor literally first, then flip it", "Anchor each verse on a brand name to date-stamp the persona"), each with the example it's drawn from. This is the payoff: someone should be able to *write differently* after reading it.
+7. **Reverse-engineered toolkit**: the writer's techniques restated as reusable craft moves ("Build a metaphor literally first, then flip it", "Anchor each verse on a brand name to date-stamp the persona"). This is the payoff: someone should be able to *write differently* after reading it. Use the exact format in "Toolkit format" below.
 8. **Lineage** — where this writer sits in the tradition: which poets, writers, and lyricists they descend from or rhyme with, with reasons.
 9. **Sources** — Genius song/annotation URLs and any web sources.
+
+## Toolkit format
+
+Be specific. Every move must be backed by several real quotes, not a song name in brackets. Open the section with an overview table (`# | Move | Where it shows up | Songs`), then give each move this structure. The HTML renderer recognises these exact labels and styles each move as a card, so keep them word for word:
+
+```markdown
+### 1. <Imperative name of the move>
+
+**The move.** 2–3 sentences on the *mechanism*: what is done to the language, and why it works on a listener.
+
+**Evidence**
+
+- *"<few-word fragment>"* (**<Song>**, <section>): what this instance shows; unpack any hidden layer.
+- *"<fragment>"* (**<Song>**, <section>): …
+- *"<fragment>"* (**<Song>**, <section>): …
+
+**How to do it**
+
+1. A concrete step.
+2. …
+3. …
+
+**Canon.** A verified canonical parallel and how this writer's use differs.
+
+**Try it.** One short, concrete writing exercise.
+```
+
+Rules for evidence:
+- **3–6 quotes per move, from at least 2 different songs** where the corpus allows. One song alone means it's a habit of that song, not a toolkit move. Say so, or merge the move into another.
+- **Copy every fragment from lyrics fetched in this run** (`get_lyrics`). Never quote from memory or from an annotation's paraphrase. If a song's lyrics couldn't be fetched, don't quote it.
+- Keep each fragment to the few words the point needs (rarely more than ~8). The copyright rule below still applies: the extra quotes are separate short fragments, never longer passages.
+- Give the real section label from the Genius lyrics (`verse 2`, `bridge`, `outro`). If a song has no section headers, count stanzas (`stanza 3`) or describe the position (`closing line`).
+- Each gloss must say what *this* instance adds (a different layer, context or effect), not restate the move.
+- Aim for 8–12 moves in an artist profile, 4–6 for a single song (where "from 2 songs" becomes "from 2 sections").
 
 # Rules
 - **Copyright:** quote only the few words a point is about (e.g. *"know the ledge / gnaw the leg"*), never whole lines, couplets or verses. Point to everything else by song and section ("Eating Homework, closing lines") and describe it in your own words. Output that reproduces too much lyric text gets blocked by content filtering and nothing is saved.
