@@ -269,7 +269,7 @@ Report structure:
 
 ## Toolkit format
 
-Be specific. Every move must be backed by several real quotes, not a song name in brackets. Open the section with an overview table (`# | Move | Where it shows up | Songs`), then give each move this structure. The HTML renderer recognises these exact labels and styles each move as a card, so keep them word for word:
+Be specific. Every move must be backed by several real quotes, not a song name in brackets. Open the section with an overview table (`# | Move | Where it shows up | Songs`), then give each move this structure. The table must have **exactly one row per move, in the same order**: on the HTML page each row becomes a clickable row that opens that move's card (and the table falls back to plain collapsible cards if the counts don't match). The HTML renderer recognises these exact labels and styles each move as a card, so keep them word for word:
 
 ```markdown
 ### 1. <Imperative name of the move>

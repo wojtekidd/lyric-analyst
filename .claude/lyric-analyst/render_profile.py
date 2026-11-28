@@ -176,23 +176,74 @@ def md_to_html(text):
                              extension_configs={"toc": {"toc_depth": "2-3"}})
 
 
+def _label_parts(sec):
+    sec = re.sub(r"<p><strong>Evidence</strong></p>\s*<ul>", '<p class="label">Evidence</p>\n<ul class="evidence">', sec)
+    sec = re.sub(r"<p><strong>How to do it</strong></p>\s*<ol>", '<p class="label">How to do it</p>\n<ol class="how">', sec)
+    sec = sec.replace("<p><strong>The move.</strong>", '<p class="lead"><strong>The move.</strong>')
+    sec = sec.replace("<p><strong>Canon.</strong>", '<p class="canon"><strong>Canon.</strong>')
+    sec = sec.replace("<p><strong>Try it.</strong>", '<p class="try"><strong>Try it.</strong>')
+    return sec
+
+
+def _cells(row_html, tag):
+    return [c.strip() for c in re.findall(rf"<{tag}[^>]*>(.*?)</{tag}>", row_html, flags=re.S)]
+
+
 def style_toolkit(h):
-    """Turn each move in the toolkit section (h2 id containing 'toolkit') into a card with labelled parts."""
+    """Toolkit section (h2 id containing 'toolkit'): the overview table and the move cards below it are
+    merged into one accordion. Each table row is a clickable <details> summary; opening it shows that
+    move's full card (mechanism, quotes, steps, canon, exercise). Falls back to one collapsible card per
+    move if there is no overview table, or its rows don't match the moves 1:1."""
     m = re.search(r'<h2 id="[^"]*toolkit[^"]*">.*?</h2>', h)
     if not m:
         return h
     end = h.find("<h2", m.end())
     end = len(h) if end == -1 else end
     sec = h[m.end():end]
-    parts = re.split(r"(?=<h3)", sec)
-    out = [parts[0]] + [f'<div class="move">{p}</div>' for p in parts[1:]]
-    sec = "".join(out)
-    sec = re.sub(r"<p><strong>Evidence</strong></p>\s*<ul>", '<p class="label">Evidence</p>\n<ul class="evidence">', sec)
-    sec = re.sub(r"<p><strong>How to do it</strong></p>\s*<ol>", '<p class="label">How to do it</p>\n<ol class="how">', sec)
-    sec = sec.replace("<p><strong>The move.</strong>", '<p class="lead"><strong>The move.</strong>')
-    sec = sec.replace("<p><strong>Canon.</strong>", '<p class="canon"><strong>Canon.</strong>')
-    sec = sec.replace("<p><strong>Try it.</strong>", '<p class="try"><strong>Try it.</strong>')
-    return h[:m.end()] + f'<div class="toolkit">{sec}</div>' + h[end:]
+    first_h3 = sec.find("<h3")
+    if first_h3 == -1:
+        return h
+    intro, moves_html = sec[:first_h3], sec[first_h3:]
+    moves = []
+    for part in re.split(r"(?=<h3)", moves_html):
+        mm = re.match(r"<h3[^>]*>(.*?)</h3>(.*)", part, flags=re.S)
+        if mm:
+            title = re.sub(r"^\s*\d+\.\s*", "", mm.group(1)).strip()
+            moves.append((title, _label_parts(mm.group(2))))
+
+    header, rows = [], []
+    t = re.search(r'(?:<div class="table-wrap">)?\s*<table>(.*?)</table>\s*(?:</div>)?', intro, flags=re.S)
+    if t:
+        header = _cells(t.group(1), "th")
+        rows = [_cells(r, "td") for r in re.findall(r"<tr>(.*?)</tr>", t.group(1), flags=re.S)]
+        rows = [r for r in rows if r]
+    use_table = bool(t) and len(rows) == len(moves) and len(header) >= 2
+    if use_table:
+        intro = intro[:t.start()] + intro[t.end():]
+        mi = next((i for i, c in enumerate(header) if strip_tags(c).lower() == "move"), 1)
+        extra = [i for i in range(len(header)) if i not in (0, mi)]
+    else:
+        header, extra, mi = ["#", "Move"], [], 1
+        rows = [[str(i + 1), esc(title)] for i, (title, _) in enumerate(moves)]
+
+    cols = " ".join(["2.6rem", "minmax(0, 1.5fr)"] + ["minmax(0, 1.6fr)" if j == 0 else "4.6rem" for j, _ in enumerate(extra)] + ["6.5rem"])
+    head_cells = "".join(f'<span class="c{j}">{h_}</span>' for j, h_ in enumerate([header[0], header[mi]] + [header[i] for i in extra]))
+    items = []
+    for n, ((title, body), row) in enumerate(zip(moves, rows), 1):
+        cells = [row[0] if row else str(n), row[mi] if len(row) > mi else esc(title)] + [row[i] if i < len(row) else "" for i in extra]
+        spans = "".join(f'<span class="c{j}">{c}</span>' for j, c in enumerate(cells))
+        items.append(f"""
+      <details class="tk-row" id="move-{n}">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise">{spans}<span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">{body}</div>
+      </details>""")
+    acc = f"""
+    <div class="tk" style="--tk-cols: {cols}">
+      <div class="tk-bar"><p class="tk-hint">Click any move to open it: how it works, the quotes that show it, steps, a canon parallel and an exercise.</p>
+        <button type="button" class="tk-all" aria-expanded="false">Expand all</button></div>
+      <div class="tk-head" aria-hidden="true">{head_cells}<span></span></div>{''.join(items)}
+    </div>"""
+    return h[:m.end()] + f'<div class="toolkit">{intro}{acc}</div>' + h[end:]
 
 
 def wrap_tables(h):
@@ -440,7 +491,7 @@ def render(data, md_text, img_cache=None, related=(), prefer_cache=False):
         meta=(f'<details class="meta" id="about"><summary><span class="about-title">About this analysis</span>'
               f'<span class="about-hint">Scope, songs and releases covered, sources, quoting policy</span></summary>'
               f'<ul>{meta_html}</ul></details>') if meta_html else "",
-        songs=songs_html, body=body_html, player_css=PLAYER_CSS, player_js=PLAYER_JS, toc=toc, generated=esc(generated))
+        songs=songs_html, body=body_html, player_css=PLAYER_CSS, player_js=PLAYER_JS + TOOLKIT_JS, toc=toc, generated=esc(generated))
 
 
 
@@ -534,6 +585,50 @@ details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
 .rel-go { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: var(--accent); }
 .portrait.cover img { aspect-ratio: 1; filter: none; }
 
+/* toolkit accordion: one row per move, opens to the full card */
+.tk { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 20px 0 28px; }
+.tk-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.toolkit .tk-hint { margin: 0; font-size: 13px; color: var(--muted); max-width: none; }
+.tk-all { font: 500 12px var(--mono); letter-spacing: .04em; color: var(--accent); background: transparent; border: 1px solid rgba(227,180,90,.4);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tk-all:hover { background: rgba(227,180,90,.08); border-color: var(--accent); }
+.tk-head, .tk-row > summary { display: grid; grid-template-columns: var(--tk-cols); gap: 14px; align-items: center; padding: 11px 16px; }
+.tk-head { position: sticky; top: 0; z-index: 2; background: var(--surface-2); border-bottom: 1px solid var(--line-2);
+  font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tk-row { border-bottom: 1px solid var(--line); }
+.tk-row:last-child { border-bottom: 0; }
+.tk-row > summary { list-style: none; cursor: pointer; position: relative; font-size: 14px; color: #d0ccc4; transition: background .12s; }
+.tk-row > summary::-webkit-details-marker { display: none; }
+.tk-row > summary::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: background .12s; }
+.tk-row > summary:hover { background: #121218; }
+.tk-row > summary:hover::before, .tk-row[open] > summary::before { background: var(--accent); }
+.tk-row > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.tk-row > summary .c0 { font: 500 13px var(--mono); color: var(--accent); }
+.tk-row > summary .c1 { font: 600 16.5px/1.3 var(--serif); color: var(--text); }
+.tk-row > summary .c2 { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.tk-row > summary .c3 { font: 13px var(--mono); color: var(--muted); text-align: center; }
+.tk-head .c3 { text-align: center; }
+.tk-more { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font: 500 12px var(--sans); color: var(--faint); transition: color .12s; }
+.tk-more i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
+.tk-row > summary:hover .tk-more { color: var(--accent); }
+.tk-row[open] > summary { background: #101014; }
+.tk-row[open] .tk-more { color: var(--accent); }
+.tk-row[open] .tk-more i { transform: rotate(-135deg); margin-top: 3px; }
+.tk-row[open] .tk-more-t::after { content: " (close)"; }
+.toolkit .tk .move { margin: 0; border: 0; border-top: 1px dashed var(--line-2); border-radius: 0; background: #08080a; padding: 22px 24px 24px 64px; }
+@media (max-width: 900px) {
+  .tk-head { display: none; }
+  .tk-row > summary { grid-template-columns: 2rem 1fr auto; grid-template-areas: "n m more" "n w w"; row-gap: 4px; }
+  .tk-row > summary .c0 { grid-area: n; align-self: start; padding-top: 2px; }
+  .tk-row > summary .c1 { grid-area: m; }
+  .tk-row > summary .c2 { grid-area: w; }
+  .tk-row > summary .c3 { display: none; }
+  .tk-row > summary .tk-more { grid-area: more; }
+  .tk-more-t { display: none; }
+  .toolkit .tk .move { padding: 18px 16px 20px; }
+}
+@media print { .tk-row > .move { display: block; } }
+
 /* toolkit moves */
 .toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
 .toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
@@ -555,6 +650,21 @@ details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
   .toolkit .move { padding: 20px 18px 18px; }
   .toolkit .evidence li > em:first-child { font-size: 17px; }
 }
+"""
+
+TOOLKIT_JS = """
+(() => {
+  document.querySelectorAll('.tk').forEach(tk => {
+    const rows = [...tk.querySelectorAll('.tk-row')];
+    const btn = tk.querySelector('.tk-all');
+    const sync = () => { const all = rows.every(r => r.open); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-expanded', all); };
+    btn.addEventListener('click', () => { const open = !rows.every(r => r.open); rows.forEach(r => r.open = open); sync(); });
+    rows.forEach(r => r.addEventListener('toggle', sync));
+  });
+  const openHash = () => { const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('tk-row')) { el.open = true; el.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', openHash); openHash();
+})();
 """
 
 PLAYER_JS = """

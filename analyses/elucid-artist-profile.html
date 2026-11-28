@@ -213,6 +213,50 @@ details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
 .rel-go { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: var(--accent); }
 .portrait.cover img { aspect-ratio: 1; filter: none; }
 
+/* toolkit accordion: one row per move, opens to the full card */
+.tk { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 20px 0 28px; }
+.tk-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.toolkit .tk-hint { margin: 0; font-size: 13px; color: var(--muted); max-width: none; }
+.tk-all { font: 500 12px var(--mono); letter-spacing: .04em; color: var(--accent); background: transparent; border: 1px solid rgba(227,180,90,.4);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tk-all:hover { background: rgba(227,180,90,.08); border-color: var(--accent); }
+.tk-head, .tk-row > summary { display: grid; grid-template-columns: var(--tk-cols); gap: 14px; align-items: center; padding: 11px 16px; }
+.tk-head { position: sticky; top: 0; z-index: 2; background: var(--surface-2); border-bottom: 1px solid var(--line-2);
+  font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tk-row { border-bottom: 1px solid var(--line); }
+.tk-row:last-child { border-bottom: 0; }
+.tk-row > summary { list-style: none; cursor: pointer; position: relative; font-size: 14px; color: #d0ccc4; transition: background .12s; }
+.tk-row > summary::-webkit-details-marker { display: none; }
+.tk-row > summary::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: background .12s; }
+.tk-row > summary:hover { background: #121218; }
+.tk-row > summary:hover::before, .tk-row[open] > summary::before { background: var(--accent); }
+.tk-row > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.tk-row > summary .c0 { font: 500 13px var(--mono); color: var(--accent); }
+.tk-row > summary .c1 { font: 600 16.5px/1.3 var(--serif); color: var(--text); }
+.tk-row > summary .c2 { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.tk-row > summary .c3 { font: 13px var(--mono); color: var(--muted); text-align: center; }
+.tk-head .c3 { text-align: center; }
+.tk-more { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font: 500 12px var(--sans); color: var(--faint); transition: color .12s; }
+.tk-more i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
+.tk-row > summary:hover .tk-more { color: var(--accent); }
+.tk-row[open] > summary { background: #101014; }
+.tk-row[open] .tk-more { color: var(--accent); }
+.tk-row[open] .tk-more i { transform: rotate(-135deg); margin-top: 3px; }
+.tk-row[open] .tk-more-t::after { content: " (close)"; }
+.toolkit .tk .move { margin: 0; border: 0; border-top: 1px dashed var(--line-2); border-radius: 0; background: #08080a; padding: 22px 24px 24px 64px; }
+@media (max-width: 900px) {
+  .tk-head { display: none; }
+  .tk-row > summary { grid-template-columns: 2rem 1fr auto; grid-template-areas: "n m more" "n w w"; row-gap: 4px; }
+  .tk-row > summary .c0 { grid-area: n; align-self: start; padding-top: 2px; }
+  .tk-row > summary .c1 { grid-area: m; }
+  .tk-row > summary .c2 { grid-area: w; }
+  .tk-row > summary .c3 { display: none; }
+  .tk-row > summary .tk-more { grid-area: more; }
+  .tk-more-t { display: none; }
+  .toolkit .tk .move { padding: 18px 16px 20px; }
+}
+@media print { .tk-row > .move { display: block; } }
+
 /* toolkit moves */
 .toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
 .toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
@@ -1210,85 +1254,16 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 <p><em>Canon:</em> the capitals and the slogan-poem recall Wyndham Lewis's <em>BLAST</em> (1914), the Vorticist magazine that set its manifestos in huge type, and the Black Arts Movement chant. <strong>Lineage note:</strong> the Vorticists used typography to shock a polite readership; ELUCID uses it as a change of voice inside one breath, from witness to agitator.</p>
 <h2 id="reverse-engineered-toolkit">Reverse-engineered toolkit</h2><div class="toolkit">
 <p>Eleven moves you can use when writing, each taken apart and shown at work in several songs. Quotes are kept to a few words; the song and section point to the full text on Genius.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Move</th>
-<th>Where it shows up</th>
-<th>Songs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Write the verse as a spell: name the threat, ward, banish</td>
-<td>Old Magic, Dettol, Leopards, Spellling</td>
-<td>4</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Stack nouns and drop the verbs</td>
-<td>Old Magic, Dettol, CCTV, Rehearse with Ornette, Spellling</td>
-<td>5</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Pack the stresses: spondees and one-word lines</td>
-<td>Falling out the Sky, Old Magic, CCTV, Dettol, Laraaji</td>
-<td>5</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Climb a sound-ladder and let it pull the meaning</td>
-<td>Old Magic, CCTV, Spellling, Dettol</td>
-<td>4</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Split a word at the hinge</td>
-<td>Falling out the Sky, Laraaji, IKEBANA, Rehearse with Ornette</td>
-<td>4</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Use scripture as working magic, not as irony</td>
-<td>Spellling, Old Magic, CCTV, Leopards, Dettol</td>
-<td>5</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Pin the cosmic to a dated object</td>
-<td>Falling out the Sky, Dettol, Spellling, Leopards, IKEBANA</td>
-<td>5</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Let one image carry the atrocity</td>
-<td>Bleachwater, Falling out the Sky, Laraaji, Rehearse with Ornette</td>
-<td>4</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Turn the hook into a mantra, then revise it once</td>
-<td>Spellling, IKEBANA, CCTV, Old Magic, Bleachwater</td>
-<td>5</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Fold the self into a paradox</td>
-<td>CCTV, Leopards, Spellling, Old Magic, IKEBANA</td>
-<td>5</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Borrow a famous phrase and bend one word</td>
-<td>Rehearse with Ornette, Dettol, Laraaji, CCTV, Spellling</td>
-<td>5</td>
-</tr>
-</tbody>
-</table></div>
-<div class="move"><h3 id="1-write-the-verse-as-a-spell-name-the-threat-ward-banish">1. Write the verse as a spell: name the threat, ward, banish</h3>
+
+
+    <div class="tk" style="--tk-cols: 2.6rem minmax(0, 1.5fr) minmax(0, 1.6fr) 4.6rem 6.5rem">
+      <div class="tk-bar"><p class="tk-hint">Click any move to open it: how it works, the quotes that show it, steps, a canon parallel and an exercise.</p>
+        <button type="button" class="tk-all" aria-expanded="false">Expand all</button></div>
+      <div class="tk-head" aria-hidden="true"><span class="c0"><tr>
+<th>#</span><span class="c1">Move</span><span class="c2">Where it shows up</span><span class="c3">Songs</span><span></span></div>
+      <details class="tk-row" id="move-1">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">1</span><span class="c1">Write the verse as a spell: name the threat, ward, banish</span><span class="c2">Old Magic, Dettol, Leopards, Spellling</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Structure the verse like a charm rather than a story: first name the evil, then refuse its power, then call on a protection older than you. Use the vocabulary of ritual objects (amulet, hex, seance, portion) literally, so that the song itself claims to do something, not just say something. Listeners feel addressed and enlisted, as if they were inside the protective circle.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1309,7 +1284,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> The Old English metrical charms (such as <em>Wið færstice</em>, "against a sudden stitch") follow the same steps: name the attacker, describe the harm, command it out. The witches' <em>"Double, double toil and trouble"</em> in <em>Macbeth</em> IV.i is the stage version of the incantation. ELUCID's difference is that his charm is collective and political: the threat is the police state, and the protection is a community's history.</p>
 <p class="try"><strong>Try it.</strong> Write a twelve-line charm against something that harms you every day (a commute, a bill, a boss). Lines 1–4 name it; 5–8 refuse it; 9–12 invoke a protection you inherited.</p>
-</div><div class="move"><h3 id="2-stack-nouns-and-drop-the-verbs">2. Stack nouns and drop the verbs</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-2">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">2</span><span class="c1">Stack nouns and drop the verbs</span><span class="c2">Old Magic, Dettol, CCTV, Rehearse with Ornette, Spellling</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Build lines from noun phrases set side by side with commas and no verbs (asyndeton). Without verbs, nothing is explained or connected, so each noun lands as evidence and the listener's mind supplies the action. It sounds like a field report or a list of exhibits.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1328,7 +1307,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Hopkins, "Pied Beauty" (<em>"All things counter, original, spare, strange"</em>), and Whitman's catalogues in "Song of Myself". Whitman's list widens the world; ELUCID's narrows it to evidence, closer to Pound's Imagist rule of using no superfluous word.</p>
 <p class="try"><strong>Try it.</strong> Describe the street outside your window in six lines with no verbs at all, then add one verb to the last line.</p>
-</div><div class="move"><h3 id="3-pack-the-stresses-spondees-and-one-word-lines">3. Pack the stresses: spondees and one-word lines</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-3">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">3</span><span class="c1">Pack the stresses: spondees and one-word lines</span><span class="c2">Falling out the Sky, Old Magic, CCTV, Dettol, Laraaji</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Put two or three stressed monosyllables next to each other, or set a single word on its own line. Every syllable then takes a beat, the flow slows and the bar hits like a drum rather than gliding. It reads as tension or as ritual stamping.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1347,7 +1330,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Hopkins, "The Windhover" (<em>"Brute beauty and valour and act, oh, air, pride, plume, here / Buckle!"</em>), and the stressed half-lines of <em>Beowulf</em>. Hopkins packs stresses for ecstasy; ELUCID for alarm and for stamping out a rhythm the body can join.</p>
 <p class="try"><strong>Try it.</strong> Take a long sentence you've written and cut it to no more than eight one-syllable words, in pairs, then read it over a slow beat.</p>
-</div><div class="move"><h3 id="4-climb-a-sound-ladder-and-let-it-pull-the-meaning">4. Climb a sound-ladder and let it pull the meaning</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-4">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">4</span><span class="c1">Climb a sound-ladder and let it pull the meaning</span><span class="c2">Old Magic, CCTV, Spellling, Dettol</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Pick a sound (a vowel plus a final consonant) and build three to six rungs on it, each rung adding a new meaning. Then jump to a new sound. The rhyme generates the content: each new word is chosen because it fits the ladder, and the meaning swerves where the sound leads, which is how charms and nursery rhymes work.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1366,7 +1353,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Poe's "The Raven" uses internal rhyme the same way, with the sound driving the sense (<em>"Once upon a midnight dreary, while I pondered, weak and weary"</em>). Children's counting-out rhymes are the folk form. ELUCID's ladders are shorter than Poe's and change faster, which keeps them from tipping into sing-song.</p>
 <p class="try"><strong>Try it.</strong> Write five lines that all end on <em>-ed out</em> or <em>-ush</em>, with each line moving the meaning one step darker.</p>
-</div><div class="move"><h3 id="5-split-a-word-at-the-hinge">5. Split a word at the hinge</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-5">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">5</span><span class="c1">Split a word at the hinge</span><span class="c2">Falling out the Sky, Laraaji, IKEBANA, Rehearse with Ornette</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Find a word or name that splits into two other words, or a word that works in two parts of speech, and place it so both readings are live. The listener gets the surface sense at once and the hidden sense a beat later. The pun is a hinge between two scenes, not a joke.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1386,7 +1377,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Japanese <em>kakekotoba</em> ("pivot-words") in waka poetry work exactly like this: one word read with the line before in one sense and with the line after in another. In English: Mercutio's <em>"a grave man"</em> and the antanaclasis attributed to Franklin (<em>"hang together… hang separately"</em>). ELUCID's pivots are mostly tender or tragic, not witty.</p>
 <p class="try"><strong>Try it.</strong> Write a four-line verse about a place you knew as a child in which the place-name, said quickly, becomes a description of someone there.</p>
-</div><div class="move"><h3 id="6-use-scripture-as-working-magic-not-as-irony">6. Use scripture as working magic, not as irony</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-6">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">6</span><span class="c1">Use scripture as working magic, not as irony</span><span class="c2">Spellling, Old Magic, CCTV, Leopards, Dettol</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Take King James phrasing (the Psalms, the Gospels, Revelation) and re-use it straight, with its authority intact, but redirect it at a modern enemy. Changing one pronoun or one noun turns a personal piety into a collective defence. The KJV cadence gives the line authority and gives the listener something to recognise.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1406,7 +1401,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> The spirituals themselves did this ("Go Down, Moses" set Exodus against American slavery), as did Blake's prophetic books and the Black sermon tradition. <strong>Lineage note:</strong> billy woods quotes scripture mostly to expose it (<em>"A thousand Philistines slain"</em> in the voice of a colonizer); ELUCID quotes it to wield it.</p>
 <p class="try"><strong>Try it.</strong> Rewrite Psalm 23 in eight lines for the street you live on, keeping <em>valley</em>, <em>shadow</em> and <em>anoint</em>.</p>
-</div><div class="move"><h3 id="7-pin-the-cosmic-to-a-dated-object">7. Pin the cosmic to a dated object</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-7">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">7</span><span class="c1">Pin the cosmic to a dated object</span><span class="c2">Falling out the Sky, Dettol, Spellling, Leopards, IKEBANA</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> When the writing goes vast (galaxies, revelation, the ancients), drop in an object with a year on it: a sneaker model, a car, a TV show, the year you turned eight. The dated thing anchors the vision in a real body and a real neighbourhood, and it lets the listener check the vision against a memory.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1426,7 +1425,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Joyce's <em>Ulysses</em> anchors its Homeric scale in a single dated day (16 June 1904) and real Dublin shops. Frank O'Hara's "lunch poems" date-stamp the sacred and the mundane together ("The Day Lady Died" opens on a time, a day and a year). ELUCID's difference is the ratio: O'Hara's poems are mostly the dated object; ELUCID uses it as ballast for prophecy.</p>
 <p class="try"><strong>Try it.</strong> Write a four-line vision of the end of the world, and make line 3 a brand-name object you owned at age ten.</p>
-</div><div class="move"><h3 id="8-let-one-image-carry-the-atrocity">8. Let one image carry the atrocity</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-8">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">8</span><span class="c1">Let one image carry the atrocity</span><span class="c2">Bleachwater, Falling out the Sky, Laraaji, Rehearse with Ornette</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Never name the historical horror; build a concrete image (a pool, a flower, a sign) that the history has soaked into, and let the listener feel it before they can name it. This is Eliot's objective correlative used politically: the object does the remembering.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1446,7 +1449,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> T. S. Eliot, "Hamlet and His Problems" (1919), defines the objective correlative; Abel Meeropol's "Strange Fruit" is the model of pastoral imagery forced to carry lynching. ELUCID re-runs Meeropol's move with Meeropol's own flower, so that the allusion is itself the correlative.</p>
 <p class="try"><strong>Try it.</strong> Write eight lines about a family wound without naming it, built around one object that was in the room.</p>
-</div><div class="move"><h3 id="9-turn-the-hook-into-a-mantra-then-revise-it-once">9. Turn the hook into a mantra, then revise it once</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-9">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">9</span><span class="c1">Turn the hook into a mantra, then revise it once</span><span class="c2">Spellling, IKEBANA, CCTV, Old Magic, Bleachwater</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Make the chorus a single short phrase repeated four to eight times, as in a spiritual or a chant, so it works by accumulation rather than by statement. Then change one word, once, near the end. After so much sameness, the one variation lands as a revelation.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1465,7 +1472,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> The ballad's <strong>incremental repetition</strong> ("Lord Randal", where each stanza repeats the question and shifts the answer) and the villanelle's refrains (Bishop's "One Art", whose final <em>"(Write it!)"</em> breaks the pattern). The spirituals are his closer source: call-and-response and repetition as worship.</p>
 <p class="try"><strong>Try it.</strong> Write a chorus that repeats one line six times, and on the sixth change one letter so its meaning flips.</p>
-</div><div class="move"><h3 id="10-fold-the-self-into-a-paradox">10. Fold the self into a paradox</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-10">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">10</span><span class="c1">Fold the self into a paradox</span><span class="c2">CCTV, Leopards, Spellling, Old Magic, IKEBANA</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Express inner division through chiasmus or paradox: swap the terms (mind / body), or state a sentence that is true and contradicts itself (<em>among us / not among us</em>). The grammar enacts the split, so the listener feels the double bind instead of being told about it.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1485,7 +1496,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> <em>Macbeth</em> I.i (<em>"Fair is foul, and foul is fair"</em>), where chiasmus is itself the witches' spell, and Donne's Holy Sonnet XIV (<em>"Except you enthrall me, never shall be free"</em>). Donne's paradox resolves in God; ELUCID's stays open, answered only by <em>"ENOUGH"</em>.</p>
 <p class="try"><strong>Try it.</strong> Write a two-line chiasmus about a split you feel (home/away, work/self) and answer each half with one word.</p>
-</div><div class="move"><h3 id="11-borrow-a-famous-phrase-and-bend-one-word">11. Borrow a famous phrase and bend one word</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-11">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">11</span><span class="c1">Borrow a famous phrase and bend one word</span><span class="c2">Rehearse with Ornette, Dettol, Laraaji, CCTV, Spellling</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Take a widely known line (a song title, a slogan, a book title, a cartoon) and change a single word so it fits your world. The listener hears the original and the swerve at once, and the gap between them is the commentary.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1505,7 +1520,9 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Eliot's <em>The Waste Land</em> is the canonical collage of bent quotations (Spenser's "Sweet Thames, run softly" set among the litter of the modern river). ELUCID's sources are more popular and his bends are smaller, often one word, so the original stays fully audible under the new line.</p>
 <p class="try"><strong>Try it.</strong> Take a famous slogan and write a four-line verse that opens with it altered by one word.</p>
-</div></div><h2 id="lineage">Lineage</h2>
+</div>
+      </details>
+    </div></div><h2 id="lineage">Lineage</h2>
 <ul>
 <li><strong>The spirituals and the African American chanted sermon.</strong> His closest ancestor is not a poet but a form: the spiritual's call-and-response refrain (Spellling's chorus) and the preacher's climb from speech into chant, where rhythm takes over from syntax. He describes writing as a way to "mirror" church prayer (Tone Glow 212).</li>
 <li><strong>Amiri Baraka and the Black Arts Movement.</strong> Baraka's "Black Art" wants "poems that kill"; ELUCID's <em>"words charged inside an amulet"</em> is the protective twin of that demand. The slogan-poems in capitals (CCTV's outro) and the Baraka reading on Spellling's intro place him in this line knowingly.</li>
@@ -1678,6 +1695,19 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
     const r = box.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+})();
+
+(() => {
+  document.querySelectorAll('.tk').forEach(tk => {
+    const rows = [...tk.querySelectorAll('.tk-row')];
+    const btn = tk.querySelector('.tk-all');
+    const sync = () => { const all = rows.every(r => r.open); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-expanded', all); };
+    btn.addEventListener('click', () => { const open = !rows.every(r => r.open); rows.forEach(r => r.open = open); sync(); });
+    rows.forEach(r => r.addEventListener('toggle', sync));
+  });
+  const openHash = () => { const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('tk-row')) { el.open = true; el.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', openHash); openHash();
 })();
 </script>
 </body>

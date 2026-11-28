@@ -213,6 +213,50 @@ details.meta + section > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
 .rel-go { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: var(--accent); }
 .portrait.cover img { aspect-ratio: 1; filter: none; }
 
+/* toolkit accordion: one row per move, opens to the full card */
+.tk { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 20px 0 28px; }
+.tk-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.toolkit .tk-hint { margin: 0; font-size: 13px; color: var(--muted); max-width: none; }
+.tk-all { font: 500 12px var(--mono); letter-spacing: .04em; color: var(--accent); background: transparent; border: 1px solid rgba(227,180,90,.4);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tk-all:hover { background: rgba(227,180,90,.08); border-color: var(--accent); }
+.tk-head, .tk-row > summary { display: grid; grid-template-columns: var(--tk-cols); gap: 14px; align-items: center; padding: 11px 16px; }
+.tk-head { position: sticky; top: 0; z-index: 2; background: var(--surface-2); border-bottom: 1px solid var(--line-2);
+  font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tk-row { border-bottom: 1px solid var(--line); }
+.tk-row:last-child { border-bottom: 0; }
+.tk-row > summary { list-style: none; cursor: pointer; position: relative; font-size: 14px; color: #d0ccc4; transition: background .12s; }
+.tk-row > summary::-webkit-details-marker { display: none; }
+.tk-row > summary::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: background .12s; }
+.tk-row > summary:hover { background: #121218; }
+.tk-row > summary:hover::before, .tk-row[open] > summary::before { background: var(--accent); }
+.tk-row > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.tk-row > summary .c0 { font: 500 13px var(--mono); color: var(--accent); }
+.tk-row > summary .c1 { font: 600 16.5px/1.3 var(--serif); color: var(--text); }
+.tk-row > summary .c2 { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.tk-row > summary .c3 { font: 13px var(--mono); color: var(--muted); text-align: center; }
+.tk-head .c3 { text-align: center; }
+.tk-more { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; font: 500 12px var(--sans); color: var(--faint); transition: color .12s; }
+.tk-more i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform .2s; }
+.tk-row > summary:hover .tk-more { color: var(--accent); }
+.tk-row[open] > summary { background: #101014; }
+.tk-row[open] .tk-more { color: var(--accent); }
+.tk-row[open] .tk-more i { transform: rotate(-135deg); margin-top: 3px; }
+.tk-row[open] .tk-more-t::after { content: " (close)"; }
+.toolkit .tk .move { margin: 0; border: 0; border-top: 1px dashed var(--line-2); border-radius: 0; background: #08080a; padding: 22px 24px 24px 64px; }
+@media (max-width: 900px) {
+  .tk-head { display: none; }
+  .tk-row > summary { grid-template-columns: 2rem 1fr auto; grid-template-areas: "n m more" "n w w"; row-gap: 4px; }
+  .tk-row > summary .c0 { grid-area: n; align-self: start; padding-top: 2px; }
+  .tk-row > summary .c1 { grid-area: m; }
+  .tk-row > summary .c2 { grid-area: w; }
+  .tk-row > summary .c3 { display: none; }
+  .tk-row > summary .tk-more { grid-area: more; }
+  .tk-more-t { display: none; }
+  .toolkit .tk .move { padding: 18px 16px 20px; }
+}
+@media print { .tk-row > .move { display: block; } }
+
 /* toolkit moves */
 .toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
 .toolkit .move h3 { margin: 0 0 14px; font-size: 24px; }
@@ -1306,91 +1350,16 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ul>
 <h2 id="reverse-engineered-toolkit">Reverse-engineered toolkit</h2><div class="toolkit">
 <p>Twelve moves you can use when writing, each taken apart and shown at work in several songs. Quotes are kept to a few words; the song and section point to the full text on Genius.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Move</th>
-<th>Where it shows up</th>
-<th>Songs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Speak as the perpetrator and let him convict himself</td>
-<td>The Man Who Would Be King, Spongebob, Western Education Is Forbidden, Soft Landing</td>
-<td>4</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Make a canonical text your hook, and change one word</td>
-<td>The Man Who Would Be King, Superpredator, Soft Landing, Western Education Is Forbidden</td>
-<td>4</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Frame the verse with a document you didn't write</td>
-<td>The Man Who Would Be King, Zulu Tolstoy, Asylum, Corinthians, Spongebob, Soft Landing</td>
-<td>6</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Yoke two proper nouns from different worlds</td>
-<td>Superpredator, Rehearse with Ornette, Western Education Is Forbidden, Spongebob</td>
-<td>4</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Take the dead idiom literally</td>
-<td>Spongebob, Rehearse with Ornette, Asylum, Corinthians</td>
-<td>4</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Load one word with two economies</td>
-<td>Spongebob, Western Education Is Forbidden, Soft Landing, Corinthians</td>
-<td>4</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Ride one vowel through a whole movement</td>
-<td>Spongebob, Asylum, Rehearse with Ornette, Soft Landing</td>
-<td>4</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Rhyme on names</td>
-<td>Soft Landing, Superpredator, Western Education Is Forbidden, The Man Who Would Be King</td>
-<td>4</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Stop the sentence one word early</td>
-<td>Soft Landing, Asylum, Zulu Tolstoy, Spongebob</td>
-<td>4</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Put a child's eye at the edge of history</td>
-<td>Asylum, Western Education Is Forbidden, Spongebob, Falling out the Sky, Soft Landing</td>
-<td>5</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Fold the song into itself</td>
-<td>Zulu Tolstoy, Spongebob, Rehearse with Ornette, Corinthians</td>
-<td>4</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Repeat the flat phrase until it goes numb</td>
-<td>Rehearse with Ornette, Superpredator, Corinthians, Spongebob</td>
-<td>4</td>
-</tr>
-</tbody>
-</table></div>
-<div class="move"><h3 id="1-speak-as-the-perpetrator-and-let-him-convict-himself">1. Speak as the perpetrator and let him convict himself</h3>
+
+
+    <div class="tk" style="--tk-cols: 2.6rem minmax(0, 1.5fr) minmax(0, 1.6fr) 4.6rem 6.5rem">
+      <div class="tk-bar"><p class="tk-hint">Click any move to open it: how it works, the quotes that show it, steps, a canon parallel and an exercise.</p>
+        <button type="button" class="tk-all" aria-expanded="false">Expand all</button></div>
+      <div class="tk-head" aria-hidden="true"><span class="c0"><tr>
+<th>#</span><span class="c1">Move</span><span class="c2">Where it shows up</span><span class="c3">Songs</span><span></span></div>
+      <details class="tk-row" id="move-1">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">1</span><span class="c1">Speak as the perpetrator and let him convict himself</span><span class="c2">The Man Who Would Be King, Spongebob, Western Education Is Forbidden, Soft Landing</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Write in the first person of the person responsible: the colonial officer, the regime, the man who shrugs. Give him reasonable-sounding, even corporate, language and never step out to judge him. The listener's horror at the calm voice does the judging.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1408,7 +1377,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Browning's "My Last Duchess", where the Duke's "I gave commands; / Then all smiles stopped together" confesses a murder as a matter of household management. Swift's <em>A Modest Proposal</em> does the same with economic reason. woods differs in that his persona is often collective (empire, regime), and he sometimes turns the method on himself (Spongebob).</p>
 <p class="try"><strong>Try it.</strong> Write a landlord's eviction notice as a love letter to the building.</p>
-</div><div class="move"><h3 id="2-make-a-canonical-text-your-hook-and-change-one-word">2. Make a canonical text your hook, and change one word</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-2">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">2</span><span class="c1">Make a canonical text your hook, and change one word</span><span class="c2">The Man Who Would Be King, Superpredator, Soft Landing, Western Education Is Forbidden</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Take a famous poem, slogan or song and use it as your chorus almost verbatim. Your verses then become its commentary or its crime scene. Change or delete one word, so the borrowed text says something its author didn't intend.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1425,7 +1398,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Eliot's <em>The Waste Land</em> lifts Spenser's refrain "Sweet Thames, run softly, till I end my song" into "The Fire Sermon", where the river is now littered. The quotation is intact and the context ruins it. woods does this in the most prominent slot of a song, the hook, so the canon is repeated until it sounds like an accusation.</p>
 <p class="try"><strong>Try it.</strong> Use the first two lines of a national anthem as a chorus over three verses about an eviction. Change one word.</p>
-</div><div class="move"><h3 id="3-frame-the-verse-with-a-document-you-didnt-write">3. Frame the verse with a document you didn't write</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-3">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">3</span><span class="c1">Frame the verse with a document you didn't write</span><span class="c2">The Man Who Would Be King, Zulu Tolstoy, Asylum, Corinthians, Spongebob, Soft Landing</span><span class="c3">6</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Open or close the song with a voice from outside it: a film trailer, a novel's speech, an automated message, an airline announcement. The frame sets the terms in which the verse is heard, or reverses them after the verse has ended. It works like an epigraph you can hear.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1444,7 +1421,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Eliot's "Prufrock" opens with an epigraph from Dante's <em>Inferno</em> (Guido da Montefeltro, who speaks only because he believes no one will return to tell), which tells you before the poem starts that the speaker is damned and confessing. woods's frames are louder than epigraphs because they are performed: you hear another voice, another medium, often another language.</p>
 <p class="try"><strong>Try it.</strong> Write a verse about a breakup, then end it with the exact wording of a bank's automated overdraft message.</p>
-</div><div class="move"><h3 id="4-yoke-two-proper-nouns-from-different-worlds">4. Yoke two proper nouns from different worlds</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-4">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">4</span><span class="c1">Yoke two proper nouns from different worlds</span><span class="c2">Superpredator, Rehearse with Ornette, Western Education Is Forbidden, Spongebob</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Put a name from high history or literature next to a name, object or slang term from everyday street or pop life, in one phrase and with no explanation. Each is exact on one level and absurd on another, and the friction makes the listener work out what links them.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1462,7 +1443,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Samuel Johnson's charge against the Metaphysicals, that "the most heterogeneous ideas are yoked by violence together" (<em>Life of Cowley</em>), and Eliot's defence of the same practice in "The Metaphysical Poets" (1921). woods differs in that his yokes are mostly proper nouns: the shock comes from two real people or brands, not two concepts.</p>
 <p class="try"><strong>Try it.</strong> Write a couplet that rhymes a Roman emperor with a fast-food item, and make the line about rent.</p>
-</div><div class="move"><h3 id="5-take-the-dead-idiom-literally">5. Take the dead idiom literally</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-5">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">5</span><span class="c1">Take the dead idiom literally</span><span class="c2">Spongebob, Rehearse with Ornette, Asylum, Corinthians</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Find a cliché whose picture has faded ("underwater" for broke, "put up a front", "hearts and minds") and restore the picture, so the phrase means its old figurative sense and its literal sense at once. The listener hears the cliché, then sees it.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1480,7 +1465,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Orwell, in "Politics and the English Language" (1946), dismisses "dying metaphors" that writers use without seeing them. woods does the opposite: he revives them. The closest poetic model is Shakespeare's Mercutio, punning as he dies that tomorrow he'll be <em>"a grave man"</em> (<em>Romeo and Juliet</em>, III.i). There, as in woods, the reanimated idiom carries mortality.</p>
 <p class="try"><strong>Try it.</strong> Write four lines in which someone literally "keeps their head above water" in a flooded apartment, and let the money meaning surface only in the last line.</p>
-</div><div class="move"><h3 id="6-load-one-word-with-two-economies">6. Load one word with two economies</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-6">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">6</span><span class="c1">Load one word with two economies</span><span class="c2">Spongebob, Western Education Is Forbidden, Soft Landing, Corinthians</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Choose a word that belongs to two trades at once (music and drugs, sport and cocaine, telecom and the sea) and place it so that both readings work. Over a whole verse, the double words suggest that the two economies are one.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1499,7 +1488,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Japanese <em>kakekotoba</em> (pivot words) in classical waka, where one word hinges two readings; and Pope's syllepsis in <em>The Rape of the Lock</em> (<em>"Or stain her honour, or her new brocade"</em>). Pope's doubles satirise a confusion of values. woods's doubles document a real overlap of economies.</p>
 <p class="try"><strong>Try it.</strong> Write two bars where <em>"bars"</em> means verses, prison bars and gold bars all at once.</p>
-</div><div class="move"><h3 id="7-ride-one-vowel-through-a-whole-movement">7. Ride one vowel through a whole movement</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-7">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">7</span><span class="c1">Ride one vowel through a whole movement</span><span class="c2">Spongebob, Asylum, Rehearse with Ornette, Soft Landing</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Instead of pairing rhymes, pick one stressed vowel and end (or mid-line rhyme) every line on it for a long stretch, letting the consonants around it drift. Switch to a new vowel only when the scene or the subject changes. Very different images then sound like one thought, and each vowel shift works as a paragraph break.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1516,7 +1509,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> The Arabic <em>qasida</em> keeps one rhyme throughout the poem, and Poe's "The Raven" hangs every stanza on the same <em>-ore</em> rhyme ("Lenore", "nevermore"). Poe's monorhyme produces an incantation. woods uses it as a binding agent for very unlike material, and he changes vowel with the camera.</p>
 <p class="try"><strong>Try it.</strong> Write twelve lines on the <em>-ay-</em> vowel that move from a news headline to your kitchen, then switch vowel for the last four.</p>
-</div><div class="move"><h3 id="8-rhyme-on-names">8. Rhyme on names</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-8">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">8</span><span class="c1">Rhyme on names</span><span class="c2">Soft Landing, Superpredator, Western Education Is Forbidden, The Man Who Would Be King</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Let proper nouns (people, songs, places, brands) carry the multisyllabic rhymes. A name is both sound and reference, so each rhyme also imports a world, and the chain of names becomes a hidden argument about what those worlds share.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1533,7 +1530,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Byron's comic feminine rhymes in <em>Don Juan</em> (<em>"intellectual"</em> / <em>"hen-pecked you all"</em>) and W. S. Gilbert's patter songs, where learned names are forced into rhyme for laughter. woods keeps the virtuosity and drops the laugh: the rhyme is clever, and what it links is grim.</p>
 <p class="try"><strong>Try it.</strong> Write four bars that rhyme the name of a dictator, a cereal brand, a saint and your street.</p>
-</div><div class="move"><h3 id="9-stop-the-sentence-one-word-early">9. Stop the sentence one word early</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-9">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">9</span><span class="c1">Stop the sentence one word early</span><span class="c2">Soft Landing, Asylum, Zulu Tolstoy, Spongebob</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Withhold the word the line is heading for: cut the sentence with a dash, drop the chorus's payoff, leave the object of a search unnamed. The listener supplies the missing word, so what they supply is what they feel, which is more intimate than anything the speaker could say.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1551,7 +1552,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Virgil's Neptune breaking off his threat to the winds, <em>"Quos ego—"</em> (<em>Aeneid</em> I.135), the classical model of aposiopesis; and Lear's <em>"I will do such things— / What they are, yet I know not"</em> (<em>King Lear</em> II.iv). In both, the break shows rage beyond words. woods uses it for tenderness or exhaustion, the things his deadpan speaker can't say aloud.</p>
 <p class="try"><strong>Try it.</strong> Write a voicemail to your father that ends on "I just wanted to say—", and replace the last word with the sound of the machine's beep.</p>
-</div><div class="move"><h3 id="10-put-a-childs-eye-at-the-edge-of-history">10. Put a child's eye at the edge of history</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-10">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">10</span><span class="c1">Put a child's eye at the edge of history</span><span class="c2">Asylum, Western Education Is Forbidden, Spongebob, Falling out the Sky, Soft Landing</span><span class="c3">5</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Narrate a large historical or political event from the vantage of a child or a bystander who doesn't fully understand it, and give that witness small, exact details (a car's colour, a tree, a phone card). The scale gap makes history intimate and makes the child's world feel threatened.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1569,7 +1574,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Auden's "Musée des Beaux Arts", on how suffering "takes place / While someone else is eating or opening a window or just walking dully along", with Bruegel's Icarus falling while a ploughman keeps ploughing. woods puts the camera with the ploughman, and lets him look up.</p>
 <p class="try"><strong>Try it.</strong> Write eight lines about a coup, a war or an election told by a nine-year-old whose main concern is a lost toy.</p>
-</div><div class="move"><h3 id="11-fold-the-song-into-itself">11. Fold the song into itself</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-11">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">11</span><span class="c1">Fold the song into itself</span><span class="c2">Zulu Tolstoy, Spongebob, Rehearse with Ornette, Corinthians</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Make the act of writing, rapping or performing part of the content: a story about a writer writing, a confession about where the secret is hidden, a description of counting syllables. The self-reference keeps the listener aware of the frame and lets the writer comment on his own art without stepping outside it.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1587,7 +1596,11 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Hamlet's play-within-a-play, "The Mousetrap", and André Gide's term <em>mise en abyme</em> (1893) for a work that contains a miniature of itself. Kharms, whose collection gave the 2015 album its name, writes anecdotes that collapse on their own telling. woods's version is wry rather than playful: the frame is how the speaker admits what he can't say head-on.</p>
 <p class="try"><strong>Try it.</strong> Write a verse about a breakup in which you also describe deleting and rewriting the verse three times.</p>
-</div><div class="move"><h3 id="12-repeat-the-flat-phrase-until-it-goes-numb">12. Repeat the flat phrase until it goes numb</h3>
+</div>
+      </details>
+      <details class="tk-row" id="move-12">
+        <summary title="Click to open this move: how it works, quotes, steps, canon and an exercise"><span class="c0">12</span><span class="c1">Repeat the flat phrase until it goes numb</span><span class="c2">Rehearse with Ornette, Superpredator, Corinthians, Spongebob</span><span class="c3">4</span><span class="tk-more"><span class="tk-more-t">Details</span><i aria-hidden="true"></i></span></summary>
+        <div class="move">
 <p class="lead"><strong>The move.</strong> Choose a plain phrase, a cliché or news headline, and repeat it far more times than a hook needs. Repetition first stresses it, then empties it, then makes the emptiness the meaning: what trauma or the news cycle does to language.</p>
 <p class="label">Evidence</p>
 <ul class="evidence">
@@ -1604,7 +1617,9 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
 </ol>
 <p class="canon"><strong>Canon.</strong> Lear's five-fold <em>"Never, never, never, never, never"</em> over Cordelia (<em>King Lear</em> V.iii) and Tennyson's "Break, break, break". In both, the repetition shows the word failing to hold the grief. woods applies the same epizeuxis to the language of the news and the police scanner.</p>
 <p class="try"><strong>Try it.</strong> Write a chorus of a single four-word headline repeated six times, then a verse that starts with the name of one person it was about.</p>
-</div></div><h2 id="lineage">Lineage</h2>
+</div>
+      </details>
+    </div></div><h2 id="lineage">Lineage</h2>
 <ul>
 <li><strong>T. S. Eliot (<em>The Waste Land</em>, "Prufrock").</strong> Collage of found voices, quotation as structure, the refusal to connect fragments. woods's song frames (trailers, announcements, novels read aloud) are Eliot's method made audible. He differs in that his fragments come from the colonised side of the archive as well as the canon (Soyinka, Lu Xun, Makeba).</li>
 <li><strong>Robert Browning.</strong> The dramatic monologue of the self-convicting speaker (The Man Who Would Be King). woods extends it from a man to a system.</li>
@@ -1724,6 +1739,19 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font: 12px var(
     const r = box.getBoundingClientRect();
     if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+})();
+
+(() => {
+  document.querySelectorAll('.tk').forEach(tk => {
+    const rows = [...tk.querySelectorAll('.tk-row')];
+    const btn = tk.querySelector('.tk-all');
+    const sync = () => { const all = rows.every(r => r.open); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-expanded', all); };
+    btn.addEventListener('click', () => { const open = !rows.every(r => r.open); rows.forEach(r => r.open = open); sync(); });
+    rows.forEach(r => r.addEventListener('toggle', sync));
+  });
+  const openHash = () => { const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('tk-row')) { el.open = true; el.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', openHash); openHash();
 })();
 </script>
 </body>
