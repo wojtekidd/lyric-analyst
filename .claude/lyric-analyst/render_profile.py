@@ -1,0 +1,509 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["markdown>=3.5"]
+# ///
+"""Render a lyric-analyst Markdown report + JSON sidecar into a dark HTML artist profile.
+
+Usage:
+    uv run .claude/lyric-analyst/render_profile.py analyses/<slug>.md [--lookup]
+
+Reads  analyses/<slug>.md and analyses/<slug>.json
+Writes analyses/<slug>.html (self-contained: the artist photo is embedded as base64)
+
+--lookup fills gaps in the JSON before rendering and writes the JSON back:
+  * image  -> Wikipedia lead image (with Commons author/licence), else Spotify artist photo
+  * songs[].youtube -> first YouTube search result (title saved as youtube_title for checking)
+  * songs[].spotify -> left alone if set; otherwise a Spotify search URL (spotify_kind="search")
+"""
+import argparse
+import base64
+import html
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import markdown
+
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh) lyric-analyst-profile/1.0", "Accept-Language": "en"}
+
+
+# ---------------------------------------------------------------- network helpers
+def fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), r.headers.get_content_type()
+
+
+def fetch_json(url):
+    data, _ = fetch(url)
+    return json.loads(data.decode("utf-8"))
+
+
+def strip_tags(s):
+    return re.sub(r"<[^>]+>", "", s or "").strip()
+
+
+def wikipedia_image(title):
+    t = urllib.parse.quote(title.replace(" ", "_"))
+    d = fetch_json(f"https://en.wikipedia.org/api/rest_v1/page/summary/{t}")
+    src = (d.get("originalimage") or d.get("thumbnail") or {}).get("source")
+    if not src:
+        return None
+    src = src.split("?")[0]
+    img = {"url": src, "source": "Wikimedia Commons",
+           "source_url": d.get("content_urls", {}).get("desktop", {}).get("page")}
+    fname = urllib.parse.unquote(src.rsplit("/", 1)[-1])
+    try:
+        q = urllib.parse.urlencode({"action": "query", "titles": f"File:{fname}", "prop": "imageinfo",
+                                    "iiprop": "extmetadata|url", "format": "json"})
+        meta = fetch_json(f"https://commons.wikimedia.org/w/api.php?{q}")
+        page = next(iter(meta["query"]["pages"].values()))
+        info = page["imageinfo"][0]
+        ext = info.get("extmetadata", {})
+        img["author"] = strip_tags(ext.get("Artist", {}).get("value"))
+        img["license"] = strip_tags(ext.get("LicenseShortName", {}).get("value"))
+        img["source_url"] = info.get("descriptionurl", img["source_url"])
+    except Exception as e:  # credit is nice-to-have
+        print(f"  (commons metadata unavailable: {e})", file=sys.stderr)
+    return img
+
+
+def spotify_artist_image(url):
+    data, _ = fetch(url)
+    m = re.search(r'og:image" content="([^"]+)', data.decode("utf-8", "ignore"))
+    return {"url": m.group(1), "source": "Spotify", "source_url": url} if m else None
+
+
+def youtube_first(query):
+    url = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query})
+    page = fetch(url)[0].decode("utf-8", "ignore")
+    m = re.search(r'"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"\}', page)
+    if not m:
+        m2 = re.search(r'"videoId":"([\w-]{11})"', page)
+        return (f"https://www.youtube.com/watch?v={m2.group(1)}", None) if m2 else (None, None)
+    title = json.loads(f'"{m.group(2)}"')
+    return f"https://www.youtube.com/watch?v={m.group(1)}", title
+
+
+def lookup(data):
+    artist = data.get("artist", "")
+    if not (data.get("image") or {}).get("url"):
+        img = None
+        wiki = data.get("links", {}).get("wikipedia")
+        title = urllib.parse.unquote(wiki.rsplit("/", 1)[-1]) if wiki else artist
+        try:
+            img = wikipedia_image(title)
+        except Exception as e:
+            print(f"  wikipedia image failed: {e}", file=sys.stderr)
+        if not img and data.get("links", {}).get("spotify_artist"):
+            try:
+                img = spotify_artist_image(data["links"]["spotify_artist"])
+            except Exception as e:
+                print(f"  spotify image failed: {e}", file=sys.stderr)
+        if img:
+            data["image"] = {**(data.get("image") or {}), **img}
+            print(f"  image: {img['url']}")
+    for s in data.get("songs", []):
+        credit = s.get("project") or artist
+        if not s.get("youtube"):
+            try:
+                url, title = youtube_first(f"{credit} {s['title']}")
+                if url:
+                    s["youtube"], s["youtube_title"] = url, title
+                    print(f"  youtube: {s['title']} -> {title}")
+            except Exception as e:
+                print(f"  youtube failed for {s['title']}: {e}", file=sys.stderr)
+        if not s.get("spotify"):
+            s["spotify"] = "https://open.spotify.com/search/" + urllib.parse.quote(f"{s['title']} {credit}")
+            s["spotify_kind"] = "search"
+    return data
+
+
+IMG_EXT = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
+
+
+def image_data_uri(url, cache_base=None):
+    """Fetch the photo, embed it as a data URI and, if cache_base is given (analyses/img/<slug>),
+    save a copy there for the main index page."""
+    try:
+        raw, ctype = fetch(url)
+        if not ctype.startswith("image/"):
+            ctype = "image/jpeg"
+        if cache_base is not None:
+            cache_base.parent.mkdir(parents=True, exist_ok=True)
+            for old in cache_base.parent.glob(cache_base.name + ".*"):
+                old.unlink()
+            cache_base.with_name(f"{cache_base.name}.{IMG_EXT.get(ctype, 'jpg')}").write_bytes(raw)
+        return f"data:{ctype};base64,{base64.b64encode(raw).decode()}"
+    except Exception as e:
+        print(f"  could not embed image, linking instead: {e}", file=sys.stderr)
+        return url
+
+
+# ---------------------------------------------------------------- markdown handling
+def split_report(md_text):
+    """Return (title, meta_lines, thesis_md, body_md)."""
+    lines = md_text.splitlines()
+    title = ""
+    if lines and lines[0].startswith("# "):
+        title = lines.pop(0)[2:].strip()
+    meta = []
+    while lines and (not lines[0].strip() or lines[0].startswith("**")):
+        if lines[0].strip():
+            meta.append(lines[0].strip())
+        lines.pop(0)
+    body = "\n".join(lines)
+    thesis = ""
+    m = re.search(r"^## Thesis\s*\n(.*?)(?=^## |\Z)", body, flags=re.S | re.M)
+    if m:
+        thesis = m.group(1).strip()
+        body = body[:m.start()] + body[m.end():]
+    return title, meta, thesis, body
+
+
+def md_to_html(text):
+    return markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"],
+                             extension_configs={"toc": {"toc_depth": "2-3"}})
+
+
+def wrap_tables(h):
+    return re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', h, flags=re.S)
+
+
+# ---------------------------------------------------------------- rendering
+ICON = {
+    "spotify": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.3.5.8.3 1.1Zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7Z"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8ZM9.8 15V9l5.7 3-5.7 3Z"/></svg>',
+    "genius": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h18v18H3V3Zm9.6 3.2c-.2 1.8-.9 3-2.3 3.6 1.5.4 2.6 1.5 2.8 3.4.9-.5 1.6-1.3 1.9-2.4 1.1 2.7-.3 6-3.6 6.5A4.6 4.6 0 0 1 6.8 13c0-2.5 2-4.6 4.6-4.6.3 0 .5 0 .7.1.3-.8.5-1.5.5-2.3Z"/></svg>',
+    "link": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+}
+LINK_LABELS = {"spotify_artist": ("Spotify", "spotify"), "youtube_channel": ("YouTube", "youtube"),
+               "genius": ("Genius", "genius"), "wikipedia": ("Wikipedia", "link"),
+               "bandcamp": ("Bandcamp", "link"), "website": ("Website", "link")}
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def btn(url, label, icon, cls, title=None):
+    if not url:
+        return f'<span class="btn {cls} off" aria-disabled="true">{ICON[icon]}{esc(label)}</span>'
+    t = f' title="{esc(title)}"' if title else ""
+    return f'<a class="btn {cls}" href="{esc(url)}" target="_blank" rel="noopener"{t}>{ICON[icon]}{esc(label)}</a>'
+
+
+def render_songs(songs):
+    if not songs:
+        return ""
+    cards = []
+    for i, s in enumerate(songs, 1):
+        sp_kind = s.get("spotify_kind", "track")
+        sp_label = {"track": "Spotify", "album": "Spotify (album)", "search": "Find on Spotify"}.get(sp_kind, "Spotify")
+        yt_label = "YouTube" if s.get("youtube") and "watch?v=" in s["youtube"] else "Find on YouTube"
+        yt = s.get("youtube") or "https://www.youtube.com/results?" + urllib.parse.urlencode(
+            {"search_query": f"{s.get('project', '')} {s['title']}"})
+        sub = " · ".join(x for x in [s.get("project"), str(s.get("year") or "")] if x)
+        part = f'<p class="part">{esc(s["part"])}</p>' if s.get("part") else ""
+        note = f'<p class="note">{esc(s["note"])}</p>' if s.get("note") else ""
+        cards.append(f"""
+      <li class="song">
+        <span class="num">{i:02d}</span>
+        <div class="song-main">
+          <h3>{esc(s['title'])}</h3>
+          <p class="sub">{esc(sub)}</p>{part}{note}
+          <div class="btns">
+            {btn(s.get('spotify'), sp_label, 'spotify', 'sp')}
+            {btn(yt, yt_label, 'youtube', 'yt', s.get('youtube_title'))}
+            {btn(s.get('genius'), 'Lyrics & annotations', 'genius', 'gn')}
+          </div>
+        </div>
+      </li>""")
+    return f"""
+  <section class="listen" id="listen">
+    <h2>Listen: the songs analysed</h2>
+    <ol class="songs">{''.join(cards)}
+    </ol>
+  </section>"""
+
+
+def build_toc(body_html, has_songs):
+    items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
+    lis = []
+    if has_songs:
+        lis.append('<li><a href="#listen">Listen</a></li>')
+    for anchor, label in items:
+        lis.append(f'<li><a href="#{anchor}">{strip_tags(label)}</a></li>')
+    return "\n".join(lis)
+
+
+def render(data, md_text, img_cache=None):
+    title, meta, thesis_md, body_md = split_report(md_text)
+    artist = data.get("artist") or title
+    real = data.get("real_name")
+    body_html = wrap_tables(md_to_html(body_md))
+    thesis_html = md_to_html(data.get("thesis") or thesis_md)
+    meta_html = "".join(f"<li>{markdown.markdown(m)[3:-4]}</li>" for m in meta)
+
+    img = data.get("image") or {}
+    if img.get("url"):
+        src = image_data_uri(img["url"], img_cache)
+        credit_bits = [b for b in [img.get("author"), img.get("license"), img.get("source")] if b]
+        credit = " · ".join(esc(b) for b in credit_bits)
+        if img.get("source_url"):
+            credit = f'<a href="{esc(img["source_url"])}" target="_blank" rel="noopener">{credit or "source"}</a>'
+        photo = f"""<figure class="portrait"><img src="{src}" alt="Portrait of {esc(artist)}">
+        <figcaption>Photo: {credit}</figcaption></figure>"""
+    else:
+        initials = "".join(w[0] for w in artist.split()[:2]).upper()
+        photo = f'<figure class="portrait empty"><span>{esc(initials)}</span></figure>'
+
+    links = data.get("links", {})
+    link_btns = " ".join(btn(links[k], LINK_LABELS[k][0], LINK_LABELS[k][1], "hero-btn " + LINK_LABELS[k][1])
+                         for k in LINK_LABELS if links.get(k))
+    stats = "".join(f'<div class="stat"><b>{esc(s["value"])}</b><span>{esc(s["label"])}</span></div>'
+                    for s in data.get("stats", []))
+    tags = "".join(f"<span class=\"tag\">{esc(t)}</span>" for t in data.get("tags", []))
+    songs_html = render_songs(data.get("songs", []))
+    toc = build_toc(body_html, bool(data.get("songs")))
+    scope = data.get("scope", "Lyricist profile")
+    generated = data.get("date", "")
+
+    return TEMPLATE.format(
+        page_title=esc(f"{artist} · Lyric Profile"), artist=esc(artist),
+        real=f'<p class="real">{esc(real)}</p>' if real else "",
+        scope=esc(scope), tags=tags, thesis=thesis_html, photo=photo, link_btns=link_btns,
+        stats=f'<div class="stats">{stats}</div>' if stats else "",
+        meta=f'<ul class="meta">{meta_html}</ul>' if meta_html else "",
+        songs=songs_html, body=body_html, toc=toc, generated=esc(generated))
+
+
+TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page_title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {{
+  --bg: #000; --surface: #0b0b0d; --surface-2: #121216; --line: #1f1f25; --line-2: #2a2a32;
+  --text: #e9e6e1; --muted: #9b978f; --faint: #6b6860;
+  --accent: #e3b45a; --accent-soft: rgba(227,180,90,.12);
+  --sp: #1ed760; --yt: #ff3d3d; --gn: #ffff64;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}}
+* {{ box-sizing: border-box; }}
+html {{ scroll-behavior: smooth; }}
+body {{ margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }}
+a {{ color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }}
+a:hover {{ color: #f3cd82; }}
+::selection {{ background: var(--accent); color: #000; }}
+
+/* hero */
+.home {{ position: absolute; top: 20px; left: max(24px, calc((100vw - 1180px) / 2 + 24px)); z-index: 1; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }}
+.home:hover {{ color: var(--accent); }}
+.hero {{ position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }}
+.hero::before {{ content: ""; position: absolute; inset: -40% -10% auto auto; width: 70vw; height: 70vw;
+  background: radial-gradient(closest-side, rgba(227,180,90,.10), transparent 70%); pointer-events: none; }}
+.hero-inner {{ position: relative; max-width: 1180px; margin: 0 auto; padding: 64px 24px 48px;
+  display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }}
+.portrait {{ margin: 0; }}
+.portrait img {{ width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block;
+  filter: grayscale(.25) contrast(1.05); box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -20px rgba(227,180,90,.25); }}
+.portrait.empty {{ aspect-ratio: 4/5; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center;
+  font: 800 72px var(--serif); color: var(--accent); border: 1px solid var(--line-2); }}
+.portrait figcaption {{ margin-top: 10px; font: 11px/1.4 var(--mono); color: var(--faint); }}
+.portrait figcaption a {{ color: var(--faint); }}
+.eyebrow {{ font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 4px 0 14px; }}
+h1 {{ font: 800 clamp(44px, 7vw, 88px)/0.95 var(--serif); letter-spacing: -.02em; margin: 0; }}
+.real {{ font: 400 20px var(--serif); font-style: italic; color: var(--muted); margin: 10px 0 0; }}
+.tags {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }}
+.tag {{ font: 12px var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; }}
+.thesis {{ margin: 28px 0 0; padding-left: 20px; border-left: 2px solid var(--accent); max-width: 760px;
+  font: 400 19px/1.6 var(--serif); color: #d9d5ce; }}
+.thesis p {{ margin: 0 0 .8em; }}
+.thesis strong {{ color: var(--text); font-weight: 600; }}
+.hero-links {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }}
+.stats {{ display: flex; flex-wrap: wrap; gap: 0; margin-top: 32px; border: 1px solid var(--line); border-radius: 6px; width: fit-content; max-width: 100%; }}
+.stat {{ padding: 14px 22px; border-right: 1px solid var(--line); }}
+.stat:last-child {{ border-right: 0; }}
+.stat b {{ display: block; font: 600 26px var(--serif); color: var(--text); }}
+.stat span {{ font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }}
+
+/* buttons */
+.btn {{ display: inline-flex; align-items: center; gap: 7px; font: 500 13px var(--sans); text-decoration: none;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 13px 6px 10px;
+  transition: border-color .15s, background .15s, color .15s; white-space: nowrap; }}
+.btn svg {{ width: 16px; height: 16px; flex: none; }}
+.btn:hover {{ color: #fff; background: #18181e; }}
+.btn.sp svg, .btn.spotify svg {{ color: var(--sp); }} .btn.sp:hover, .btn.spotify:hover {{ border-color: var(--sp); }}
+.btn.yt svg, .btn.youtube svg {{ color: var(--yt); }} .btn.yt:hover, .btn.youtube:hover {{ border-color: var(--yt); }}
+.btn.gn svg, .btn.genius svg {{ color: var(--gn); }} .btn.gn:hover, .btn.genius:hover {{ border-color: var(--gn); }}
+.btn.link svg {{ color: var(--accent); }} .btn.link:hover {{ border-color: var(--accent); }}
+.btn.off {{ opacity: .35; pointer-events: none; }}
+
+/* layout */
+.layout {{ max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }}
+nav.toc {{ position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; }}
+nav.toc p {{ font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }}
+nav.toc ol {{ list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }}
+nav.toc a {{ display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 1px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.4; }}
+nav.toc a:hover, nav.toc a.active {{ color: var(--text); border-left-color: var(--accent); }}
+main {{ min-width: 0; }}
+.meta {{ list-style: none; margin: 0 0 40px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 14px; color: var(--muted); }}
+.meta li + li {{ margin-top: 4px; }}
+.meta strong {{ color: var(--text); }}
+
+/* report typography */
+main h2 {{ font: 600 clamp(28px, 3.4vw, 38px)/1.15 var(--serif); letter-spacing: -.01em; margin: 72px 0 20px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }}
+main section:first-child h2, main .listen h2 {{ margin-top: 0; border-top: 0; padding-top: 0; }}
+main h3 {{ font: 600 21px/1.3 var(--serif); margin: 40px 0 12px; color: #f1ede6; scroll-margin-top: 16px; }}
+main h4 {{ font: 600 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 28px 0 8px; }}
+main p, main li {{ color: #d6d2cb; }}
+main p {{ margin: 0 0 1.05em; max-width: 72ch; }}
+main ul, main ol {{ padding-left: 1.3em; max-width: 72ch; }}
+main li {{ margin: .3em 0; }}
+main strong {{ color: var(--text); font-weight: 600; }}
+main em {{ color: #efe3c8; }}
+main blockquote {{ margin: 20px 0; padding: 4px 20px; border-left: 2px solid var(--accent); color: var(--muted); font-family: var(--serif); font-style: italic; }}
+main code {{ font: 13px var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }}
+main hr {{ border: 0; border-top: 1px solid var(--line); margin: 40px 0; }}
+/* Tables: header row is always sticky. Desktop: wrapper has no overflow, so the header sticks to the
+   viewport while the page scrolls. Mobile: wrapper becomes its own scroll box (needed for wide tables),
+   and the header sticks to the top of that box. */
+.table-wrap {{ margin: 20px 0 28px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }}
+table {{ border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; line-height: 1.5; }}
+thead th {{ position: sticky; top: 0; z-index: 2; }}
+th {{ text-align: left; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  background: var(--surface-2); padding: 11px 14px; border-bottom: 1px solid var(--line-2); white-space: nowrap;
+  box-shadow: 0 6px 12px -8px rgba(0,0,0,.9); }}
+th:first-child {{ border-top-left-radius: 5px; }} th:last-child {{ border-top-right-radius: 5px; }}
+td {{ padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: #d0ccc4; min-width: 110px; overflow-wrap: anywhere; }}
+tr:last-child td {{ border-bottom: 0; }}
+tbody tr:hover td {{ background: #0f0f13; }}
+
+/* songs */
+.listen {{ margin-bottom: 24px; }}
+.songs {{ list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; max-width: none; }}
+.song {{ display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin: 0; transition: border-color .15s; }}
+.song:hover {{ border-color: var(--line-2); }}
+.song .num {{ font: 500 13px var(--mono); color: var(--accent); padding-top: 4px; }}
+.song-main {{ min-width: 0; flex: 1; }}
+.song h3 {{ margin: 0; font: 600 19px/1.25 var(--serif); }}
+.song .sub {{ margin: 3px 0 0; font: 12px var(--mono); color: var(--muted); }}
+.song .part, .song .note {{ margin: 8px 0 0; font-size: 13px; color: var(--faint); line-height: 1.45; }}
+.song .btns {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }}
+.song .btn {{ font-size: 12px; padding: 4px 10px 4px 8px; }}
+.song .btn svg {{ width: 14px; height: 14px; }}
+
+footer {{ border-top: 1px solid var(--line); color: var(--faint); font: 12px var(--mono); text-align: center; padding: 28px 16px 40px; }}
+
+@media (max-width: 900px) {{
+  .hero-inner {{ grid-template-columns: 1fr; gap: 28px; padding: 40px 16px 36px; }}
+  .portrait {{ max-width: 240px; }}
+  .home {{ left: 16px; top: 14px; }}
+  .layout {{ grid-template-columns: 1fr; gap: 0; padding: 28px 16px 72px; }}
+  nav.toc {{ position: static; max-height: none; margin-bottom: 32px; }}
+  nav.toc ol {{ display: flex; flex-wrap: wrap; gap: 6px; border: 0; }}
+  nav.toc a {{ border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 10px; margin: 0; font-size: 12px; }}
+  .songs {{ grid-template-columns: 1fr; }}
+  .table-wrap {{ overflow: auto; max-height: 70vh; overscroll-behavior-x: contain; }}
+  th:first-child, th:last-child {{ border-radius: 0; }}
+  td {{ overflow-wrap: normal; min-width: 140px; }}
+  .stats {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; }}
+  .stat {{ padding: 10px 14px; border-bottom: 1px solid var(--line); }}
+  .stat:nth-child(2n) {{ border-right: 0; }}
+  .stat:nth-last-child(-n+2):nth-child(odd), .stat:last-child {{ border-bottom: 0; }}
+}}
+@media print {{
+  nav.toc {{ display: none; }} .layout {{ grid-template-columns: 1fr; }}
+}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="home" href="../index.html">&larr; All artists</a>
+  <div class="hero-inner">
+    {photo}
+    <div>
+      <p class="eyebrow">{scope}</p>
+      <h1>{artist}</h1>
+      {real}
+      <div class="tags">{tags}</div>
+      <div class="thesis">{thesis}</div>
+      <div class="hero-links">{link_btns}</div>
+      {stats}
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Contents"><p>Contents</p><ol>
+{toc}
+  </ol></nav>
+  <main>
+    {meta}
+    {songs}
+    <article class="report">
+{body}
+    </article>
+  </main>
+</div>
+<footer>Lyric-analyst profile · {generated} · lyrics quoted in fragments only; full texts on Genius</footer>
+<script>
+(() => {{
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(es => es.forEach(e => {{
+    if (e.isIntersecting) {{ links.forEach(l => l.classList.remove('active')); map.get(e.target.id)?.classList.add('active'); }}
+  }}), {{ rootMargin: '0px 0px -75% 0px' }});
+  map.forEach((_, id) => {{ const el = document.getElementById(id); if (el) obs.observe(el); }});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("report", help="path to analyses/<slug>.md")
+    ap.add_argument("--data", help="JSON sidecar (default: same name, .json)")
+    ap.add_argument("--out", help="output HTML (default: same name, .html)")
+    ap.add_argument("--lookup", action="store_true", help="fill missing image / YouTube / Spotify links, save JSON")
+    ap.add_argument("--no-index", action="store_true", help="don't rebuild the main index.html afterwards")
+    a = ap.parse_args()
+
+    md_path = Path(a.report)
+    json_path = Path(a.data) if a.data else md_path.with_suffix(".json")
+    out_path = Path(a.out) if a.out else md_path.with_suffix(".html")
+    md_text = md_path.read_text(encoding="utf-8")
+    data = json.loads(json_path.read_text(encoding="utf-8")) if json_path.exists() else {}
+
+    if a.lookup:
+        print("lookup:")
+        data = lookup(data)
+        json_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"  saved {json_path}")
+
+    img_cache = md_path.parent / "img" / md_path.stem
+    out_path.write_text(render(data, md_text, img_cache), encoding="utf-8")
+    print(f"wrote {out_path}")
+
+    if not a.no_index:  # keep the repo's main page (index.html) in sync with every analysis
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from render_index import build_index
+        build_index(md_path.resolve().parent.parent)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "genius": {
+      "command": "/Users/wojtekidd/ag/mcp-servers/genius-mcp/.venv/bin/python",
+      "args": ["/Users/wojtekidd/ag/mcp-servers/genius-mcp/main.py"],
+      "env": {
+        "GENIUS_ACCESS_TOKEN": "${GENIUS_ACCESS_TOKEN}",
+        "STREAMABLE_HTTP": "false"
+      }
+    },
+    "genius-lyrics": {
+      "command": "/Users/wojtekidd/ag/mcp-servers/lyricsgenius-mcp-server/.venv/bin/python",
+      "args": ["/Users/wojtekidd/ag/mcp-servers/lyricsgenius-mcp-server/server.py"],
+      "env": {
+        "GENIUS_TOKEN": "${GENIUS_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
