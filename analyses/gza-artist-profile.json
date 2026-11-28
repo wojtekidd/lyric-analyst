@@ -1,0 +1,267 @@
+{
+  "artist": "GZA",
+  "real_name": "Gary Grice",
+  "kind": "artist",
+  "scope": "Lyricist profile · 20 songs, 1991–2014",
+  "date": "2026-11-28",
+  "tags": [
+    "Wu-Tang Clan",
+    "NYC hip-hop",
+    "extended conceits",
+    "kung fu & chess",
+    "business of rap",
+    "science"
+  ],
+  "links": {
+    "spotify_artist": "https://open.spotify.com/artist/6ns6XAOsw4B0nDUIovAOUO",
+    "genius": "https://genius.com/artists/Gza",
+    "wikipedia": "https://en.wikipedia.org/wiki/GZA"
+  },
+  "stats": [
+    {
+      "value": "20",
+      "label": "Songs analysed"
+    },
+    {
+      "value": "15 + 5",
+      "label": "Solo + Wu-Tang verses"
+    },
+    {
+      "value": "1991–2014",
+      "label": "Span"
+    },
+    {
+      "value": "13",
+      "label": "Toolkit moves"
+    }
+  ],
+  "songs": [
+    {
+      "title": "Words from a Genius",
+      "project": "The Genius (GZA)",
+      "year": 1991,
+      "part": "Whole song",
+      "genius": "https://genius.com/Gza-words-from-a-genius-lyrics",
+      "spotify": "https://open.spotify.com/track/7yPUAX1GYCDmKV2d7KH0OA",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=z2E12Ovd9-Q",
+      "youtube_title": "GZA/Genius - Words From A Genius [HD]"
+    },
+    {
+      "title": "Life of a Drug Dealer",
+      "project": "The Genius (GZA)",
+      "year": 1991,
+      "part": "Whole song",
+      "genius": "https://genius.com/Gza-life-of-a-drug-dealer-lyrics",
+      "spotify": "https://open.spotify.com/track/3JGGoDCUAE4Lrx0I4Aef8Y",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=WB55M92MLnw",
+      "youtube_title": "the genius / gza - life of a drug dealer"
+    },
+    {
+      "title": "Protect Ya Neck",
+      "project": "Wu-Tang Clan",
+      "year": 1993,
+      "part": "Verse 7",
+      "genius": "https://genius.com/Wu-tang-clan-protect-ya-neck-lyrics",
+      "spotify": "https://open.spotify.com/track/1Sgj10byiGzPpI2IrXSFEn",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=R0IUR4gkPIE",
+      "youtube_title": "Wu-Tang Clan - Protect Ya Neck (Official HD Video)"
+    },
+    {
+      "title": "Clan in da Front",
+      "project": "Wu-Tang Clan",
+      "year": 1993,
+      "part": "Whole song (GZA solo)",
+      "genius": "https://genius.com/Wu-tang-clan-clan-in-da-front-lyrics",
+      "spotify": "https://open.spotify.com/track/4LaiF2h7gsybmURceGYLqh",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=OxrXXW4gKY4",
+      "youtube_title": "Wu-Tang Clan - Clan In Da Front (Official Audio) ft. RZA, GZA"
+    },
+    {
+      "title": "Liquid Swords",
+      "project": "GZA",
+      "year": 1995,
+      "part": "Chorus, Verses 1–2",
+      "genius": "https://genius.com/Gza-liquid-swords-lyrics",
+      "spotify": "https://open.spotify.com/track/2ig28VPuVDZRNiWjrbHSjV",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=1YOOxeFr1b8",
+      "youtube_title": "GZA - Liquid Swords"
+    },
+    {
+      "title": "Duel of the Iron Mic",
+      "project": "GZA",
+      "year": 1995,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Gza-duel-of-the-iron-mic-lyrics",
+      "spotify": "https://open.spotify.com/track/1OYjATyA5kqLK3CfYfvg3y",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=PJqou7PFTk0",
+      "youtube_title": "Duel Of The Iron Mic"
+    },
+    {
+      "title": "Cold World",
+      "project": "GZA feat. Inspectah Deck & Life",
+      "year": 1995,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Gza-cold-world-lyrics",
+      "spotify": "https://open.spotify.com/track/231s02QeO9sY1K0hQj7uCE",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=s48GO6tBm3A",
+      "youtube_title": "GZA - Cold World ft. Inspectah Deck"
+    },
+    {
+      "title": "Labels",
+      "project": "GZA",
+      "year": 1995,
+      "part": "Whole verse",
+      "genius": "https://genius.com/Gza-labels-lyrics",
+      "spotify": "https://open.spotify.com/track/7d40FWdtj6xilhobYp27xn",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=b39Hs0OCPkw",
+      "youtube_title": "Labels"
+    },
+    {
+      "title": "Reunited",
+      "project": "Wu-Tang Clan",
+      "year": 1997,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Wu-tang-clan-reunited-lyrics",
+      "spotify": "https://open.spotify.com/track/2CxOJwC4jqWfPQdahEX9oH",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=40a5UNO5T44",
+      "youtube_title": "Wu-Tang Clan - Reunited (Official HD Video)"
+    },
+    {
+      "title": "As High as Wu-Tang Get",
+      "project": "Wu-Tang Clan",
+      "year": 1997,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Wu-tang-clan-as-high-as-wu-tang-get-lyrics",
+      "spotify": "https://open.spotify.com/album/4r3TaXjF2b1qwCpxjIpW43",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=05KA5ppouI0",
+      "youtube_title": "Wu-Tang Clan - As High as Wu-Tang Get (Official Audio)"
+    },
+    {
+      "title": "Beneath the Surface",
+      "project": "GZA feat. Killah Priest",
+      "year": 1999,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Gza-beneath-the-surface-lyrics",
+      "spotify": "https://open.spotify.com/track/1T2ubH6LWWN8RO61dW9rds",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=xx_4w2oIAZY",
+      "youtube_title": "GZA feat. Killah Priest & Santigold - Beneath The Surface"
+    },
+    {
+      "title": "Publicity",
+      "project": "GZA",
+      "year": 1999,
+      "part": "Whole verse",
+      "genius": "https://genius.com/Gza-publicity-lyrics",
+      "spotify": "https://open.spotify.com/track/5bDMMM7ykqsOEZplCgdMyd",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=7himxEUoB3k",
+      "youtube_title": "Publicity (Main Version)"
+    },
+    {
+      "title": "Auto Bio",
+      "project": "GZA",
+      "year": 2002,
+      "part": "Verses 1–2, hook",
+      "genius": "https://genius.com/Gza-auto-bio-lyrics",
+      "spotify": "https://open.spotify.com/track/2zLPR5khCorDfVSnhDiBDK",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=bn6BMBl1ydM",
+      "youtube_title": "Auto Bio"
+    },
+    {
+      "title": "Fame",
+      "project": "GZA",
+      "year": 2002,
+      "part": "Verses 1–3",
+      "genius": "https://genius.com/Gza-fame-lyrics",
+      "spotify": "https://open.spotify.com/album/5uxYLiUKqQNoiD5rIVHnkm",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=RFWVUGHfzjM",
+      "youtube_title": "Fame"
+    },
+    {
+      "title": "Destruction of a Guard",
+      "project": "DJ Muggs & GZA",
+      "year": 2005,
+      "part": "Verses 1–2",
+      "genius": "https://genius.com/Dj-muggs-and-gza-destruction-of-a-guard-lyrics",
+      "spotify": "https://open.spotify.com/track/3FNRWOvCa2LnPYcOa11KpT",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=LHbs38R2aWs",
+      "youtube_title": "DJ MUGGS vs GZA - Destruction Of A Guard ft. Raekwon (Official Audio)"
+    },
+    {
+      "title": "General Principles",
+      "project": "DJ Muggs & GZA",
+      "year": 2005,
+      "part": "Verses 1–3, chorus",
+      "genius": "https://genius.com/Dj-muggs-and-gza-general-principles-lyrics",
+      "spotify": "https://open.spotify.com/track/1H7kAwFr7YO6zzP29SfW6U",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=tesD7inx880",
+      "youtube_title": "DJ Muggs vs. GZA - General Principles"
+    },
+    {
+      "title": "Queen's Gambit",
+      "project": "DJ Muggs & GZA",
+      "year": 2005,
+      "part": "Whole verse",
+      "genius": "https://genius.com/Dj-muggs-and-gza-queens-gambit-lyrics",
+      "spotify": "https://open.spotify.com/track/3MYZ4H9p4DJnUmLcqEYj7k",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=G9TpG7qBSZ0",
+      "youtube_title": "DJ MUGGS vs GZA - Queen's Gambit (Official Audio)"
+    },
+    {
+      "title": "0% Finance",
+      "project": "GZA",
+      "year": 2008,
+      "part": "Whole verse",
+      "genius": "https://genius.com/Gza-0-finance-lyrics",
+      "spotify": "https://open.spotify.com/track/4rIifpLBdsiulJ1pAw7umv",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=_-jF4fbuoCE",
+      "youtube_title": "GZA - 0% Finance"
+    },
+    {
+      "title": "Paper Plate",
+      "project": "GZA",
+      "year": 2008,
+      "part": "Whole verse",
+      "genius": "https://genius.com/Gza-paper-plate-lyrics",
+      "spotify": "https://open.spotify.com/track/5JuDhtOXzrAusDjoOvFRvB",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=O2O6DBkf1Gk",
+      "youtube_title": "GZA/Genius (of Wu-Tang Clan) - \"Paper Plate\" [Official Audio]"
+    },
+    {
+      "title": "Ruckus in B Minor",
+      "project": "Wu-Tang Clan",
+      "year": 2014,
+      "part": "Verse 5",
+      "genius": "https://genius.com/Wu-tang-clan-ruckus-in-b-minor-lyrics",
+      "spotify": "https://open.spotify.com/track/1cYC9pwfNP6WT5K5xPpdY4",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=JPpo2CkF0fA",
+      "youtube_title": "Wu-Tang Clan - Ruckus In B Minor"
+    }
+  ],
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/GZA_%2852381849794%29_%28cropped%29.jpg",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:GZA_(52381849794)_(cropped).jpg",
+    "author": "All-Pro Reels",
+    "license": "CC BY-SA 2.0"
+  }
+}
