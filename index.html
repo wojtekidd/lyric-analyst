@@ -71,6 +71,8 @@ input[type=search]:focus { border-color: var(--accent); }
 .analyses { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .analyses li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 .analyses li span:first-child { color: #d6d2cb; flex: 1 1 100%; }
+.analyses li.k-album span:first-child, .analyses li.k-song span:first-child { padding-left: 14px; position: relative; }
+.analyses li.k-album span:first-child::before, .analyses li.k-song span:first-child::before { content: "↳"; position: absolute; left: 0; color: var(--faint); }
 .analyses .when { font: 11px var(--mono); color: var(--faint); }
 .analyses a { font-weight: 500; text-decoration: none; }
 .analyses a:hover { text-decoration: underline; }
@@ -105,9 +107,9 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); color: var(--faint
   every device to a precise parallel in the literary tradition, from Donne and Dickinson to the dozens and the
   Child ballads. The payoff is a toolkit: craft moves you can use in your own writing.</p>
   <div class="stats">
-    <div class="stat"><b>2</b><span>Artists</span></div>
-    <div class="stat"><b>2</b><span>Reports</span></div>
-    <div class="stat"><b>21</b><span>Songs read</span></div>
+    <div class="stat"><b>3</b><span>Artists</span></div>
+    <div class="stat"><b>3</b><span>Reports</span></div>
+    <div class="stat"><b>31</b><span>Songs read</span></div>
   </div>
 </div></header>
 
@@ -137,7 +139,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); color: var(--faint
         <p class="thesis">billy woods builds songs out of juxtaposition without commentary: a dictator&#x27;s razor wire beside a child&#x27;s avocado tree, Tora Bora beside a cartoon sponge, Frederick Douglass beside a blunt.</p>
         <div class="tags"><span class="tag">NYC underground</span><span class="tag">Armand Hammer</span><span class="tag">empire &amp; its afterlives</span><span class="tag">violence as history</span></div>
         <p class="count">10 songs analysed · 1 report</p>
-        <ul class="analyses"><li><span>Lyricist profile · 10 songs, 2012–2025</span><span class="when">2026-11-28</span><a href="analyses/billy-woods-artist-profile.html">Profile</a> <a class="dim" href="analyses/billy-woods-artist-profile.md">Markdown</a></li></ul>
+        <ul class="analyses"><li class="k-artist"><span>Lyricist profile · 10 songs, 2012–2025</span><span class="when">2026-11-28</span><a href="analyses/billy-woods-artist-profile.html">Profile</a> <a class="dim" href="analyses/billy-woods-artist-profile.md">Markdown</a></li></ul>
       </div>
     </article>
     <article class="artist" data-search="doseone adam drucker anticon abstract hip-hop selling out vs. integrity institutions american myth masks death deep puddle dynamics the scarecrow speaks themselves eating homework clouddead apt. a (1) clouddead son of a gun subtle f.k.o. subtle the mercury craze themselves rapping4money doseone enter the gungeon alias &amp; doseone the deadener 13 &amp; god superman on ice 13 &amp; god death major">
@@ -148,7 +150,18 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); color: var(--faint
         <p class="thesis">Doseone writes by breaking ordinary language and reassembling it as objects. Nouns become verbs, idioms are taken literally, and the official voices of school, state and advertising are copied and then derailed.</p>
         <div class="tags"><span class="tag">Anticon</span><span class="tag">abstract hip-hop</span><span class="tag">selling out vs. integrity</span><span class="tag">institutions</span></div>
         <p class="count">11 songs analysed · 1 report</p>
-        <ul class="analyses"><li><span>Lyricist profile · 11 songs, 1999–2018</span><span class="when">2026-11-28</span><a href="analyses/doseone-artist-profile.html">Profile</a> <a class="dim" href="analyses/doseone-artist-profile.md">Markdown</a></li></ul>
+        <ul class="analyses"><li class="k-artist"><span>Lyricist profile · 11 songs, 1999–2018</span><span class="when">2026-11-28</span><a href="analyses/doseone-artist-profile.html">Profile</a> <a class="dim" href="analyses/doseone-artist-profile.md">Markdown</a></li></ul>
+      </div>
+    </article>
+    <article class="artist" data-search="elucid chaz hall nyc underground armand hammer incantation &amp; spellcraft black sacred tradition policing &amp; surveillance queens memory elucid feat. billy woods bleachwater armand hammer dettol armand hammer rehearse with ornette armand hammer feat. nosaj leopards armand hammer &amp; the alchemist feat. earl sweatshirt falling out the sky elucid spellling elucid old magic elucid feat. creature cctv elucid ikebana armand hammer &amp; the alchemist laraaji">
+      <a class="photo" href="analyses/elucid-artist-profile.html" aria-label="Open ELUCID profile"><img src="analyses/img/elucid-artist-profile.jpg" alt="ELUCID"></a>
+      <div class="body">
+        <h3><a href="analyses/elucid-artist-profile.html">ELUCID</a></h3>
+        <p class="real">Chaz Hall</p>
+        <p class="thesis">ELUCID writes incantations, not arguments: verses built from verbless noun-clusters, stressed monosyllables and sound-ladders (lead out / dead out / bled out / red out) that move by charge and echo rather than by syntax, so that a verse works on the listener…</p>
+        <div class="tags"><span class="tag">NYC underground</span><span class="tag">Armand Hammer</span><span class="tag">incantation &amp; spellcraft</span><span class="tag">Black sacred tradition</span></div>
+        <p class="count">10 songs analysed · 1 report</p>
+        <ul class="analyses"><li class="k-artist"><span>Lyricist profile · 10 songs, 2016–2025</span><span class="when">2026-11-28</span><a href="analyses/elucid-artist-profile.html">Profile</a> <a class="dim" href="analyses/elucid-artist-profile.md">Markdown</a></li></ul>
       </div>
     </article>
     </div>

@@ -1,0 +1,155 @@
+{
+  "artist": "ELUCID",
+  "real_name": "Chaz Hall",
+  "scope": "Lyricist profile · 10 songs, 2016–2025",
+  "date": "2026-11-28",
+  "tags": [
+    "NYC underground",
+    "Armand Hammer",
+    "incantation & spellcraft",
+    "Black sacred tradition",
+    "policing & surveillance",
+    "Queens memory"
+  ],
+  "links": {
+    "spotify_artist": "https://open.spotify.com/artist/6F5n3bvrBgoyicdFT6L8IB",
+    "genius": "https://genius.com/artists/E-l-u-c-i-d",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elucid",
+    "bandcamp": "https://elucid.bandcamp.com"
+  },
+  "stats": [
+    {
+      "value": "10",
+      "label": "Songs analysed"
+    },
+    {
+      "value": "7",
+      "label": "Albums"
+    },
+    {
+      "value": "2016–2025",
+      "label": "Span"
+    },
+    {
+      "value": "11",
+      "label": "Toolkit moves"
+    }
+  ],
+  "songs": [
+    {
+      "title": "Bleachwater",
+      "project": "ELUCID feat. billy woods",
+      "year": 2016,
+      "part": "Verse 1, chorus",
+      "genius": "https://genius.com/E-l-u-c-i-d-bleachwater-lyrics",
+      "spotify": "https://open.spotify.com/track/5hVzlgcOScfzM5lS0Eb42r",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=v9Td6pFklC0",
+      "youtube_title": "Bleachwater"
+    },
+    {
+      "title": "Dettol",
+      "project": "Armand Hammer",
+      "year": 2018,
+      "part": "Verse 1",
+      "genius": "https://genius.com/Armand-hammer-dettol-lyrics",
+      "spotify": "https://open.spotify.com/track/3PnPHIbBb2tKdk2REcNeQf",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=YNmIJJ8Gk9U",
+      "youtube_title": "Armand Hammer \"DETTOL\""
+    },
+    {
+      "title": "Rehearse with Ornette",
+      "project": "Armand Hammer",
+      "year": 2018,
+      "part": "Verse 2 (and production)",
+      "genius": "https://genius.com/Armand-hammer-rehearse-with-ornette-lyrics",
+      "spotify": "https://open.spotify.com/track/385AsCjsbnHaJ5ABEFTpe2",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=BPtVEVzXWvU",
+      "youtube_title": "Armand Hammer - Rehearse with Ornette (Official Audio)"
+    },
+    {
+      "title": "Leopards",
+      "project": "Armand Hammer feat. Nosaj",
+      "year": 2020,
+      "part": "Verse 2",
+      "genius": "https://genius.com/Armand-hammer-leopards-lyrics",
+      "spotify": "https://open.spotify.com/track/51lvn0OBTAXmwJmou9o9S0",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=B0g-EGaWETc",
+      "youtube_title": "Armand Hammer (Feat. Nosaj) - Leopards (Official Audio)"
+    },
+    {
+      "title": "Falling out the Sky",
+      "project": "Armand Hammer & The Alchemist feat. Earl Sweatshirt",
+      "year": 2021,
+      "part": "Verse 3",
+      "genius": "https://genius.com/Armand-hammer-and-the-alchemist-falling-out-the-sky-lyrics",
+      "spotify": "https://open.spotify.com/track/6ms5viqVXCKPC724LWIj6S",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=ctmTme9cG74",
+      "youtube_title": "Armand Hammer & The Alchemist  \"Falling Out the Sky\" feat. Earl Sweatshirt"
+    },
+    {
+      "title": "Spellling",
+      "project": "ELUCID",
+      "year": 2022,
+      "part": "Verses 1–2, chorus",
+      "genius": "https://genius.com/E-l-u-c-i-d-spellling-lyrics",
+      "spotify": "https://open.spotify.com/track/6SPzeDbiKKrnONoNnmwBFJ",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=YcwoEopPJFk",
+      "youtube_title": "ELUCID \"Spellling\""
+    },
+    {
+      "title": "Old Magic",
+      "project": "ELUCID",
+      "year": 2022,
+      "part": "Whole song",
+      "genius": "https://genius.com/E-l-u-c-i-d-old-magic-lyrics",
+      "spotify": "https://open.spotify.com/track/5ZFNNa88umaal6VKLZCejn",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=zkPfWhb0t-Y",
+      "youtube_title": "Old Magic"
+    },
+    {
+      "title": "CCTV",
+      "project": "ELUCID feat. Creature",
+      "year": 2024,
+      "part": "Verse 1, chorus, outro",
+      "genius": "https://genius.com/E-l-u-c-i-d-cctv-lyrics",
+      "spotify": "https://open.spotify.com/track/3jwnOx9hr91KQwau5xfPHg",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=J7yUocqZdLs",
+      "youtube_title": "E L U C I D - CCTV feat Creature (Official Audio)"
+    },
+    {
+      "title": "IKEBANA",
+      "project": "ELUCID",
+      "year": 2024,
+      "part": "Whole song",
+      "genius": "https://genius.com/E-l-u-c-i-d-ikebana-lyrics",
+      "spotify": "https://open.spotify.com/album/7hqPzbQqAKnqFbaKETFie3",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=47XJn25dFas",
+      "youtube_title": "E L U C I D - IKEBANA (Official Video)"
+    },
+    {
+      "title": "Laraaji",
+      "project": "Armand Hammer & The Alchemist",
+      "year": 2025,
+      "part": "Verses 1 and 3",
+      "genius": "https://genius.com/Armand-hammer-and-the-alchemist-laraaji-lyrics",
+      "spotify": "https://open.spotify.com/track/16FAYkEsOXF3RXJWhkSrx0",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=rTfhaqQS-K0",
+      "youtube_title": "Armand Hammer & The Alchemist - Laraaji (Official Video)"
+    }
+  ],
+  "image": {
+    "url": "https://i.scdn.co/image/ab6761610000e5eb4cf059b973574d95479fb4ca",
+    "source": "Spotify",
+    "source_url": "https://open.spotify.com/artist/6F5n3bvrBgoyicdFT6L8IB"
+  }
+}
