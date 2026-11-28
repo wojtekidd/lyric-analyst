@@ -1,0 +1,153 @@
+{
+  "artist": "billy woods",
+  "scope": "Lyricist profile · 10 songs, 2012–2025",
+  "date": "2026-11-28",
+  "tags": [
+    "NYC underground",
+    "Armand Hammer",
+    "empire & its afterlives",
+    "violence as history",
+    "confinement & hiding",
+    "found-text frames"
+  ],
+  "links": {
+    "spotify_artist": "https://open.spotify.com/artist/39vtb2iiz3079nqfL5nfFc",
+    "genius": "https://genius.com/artists/Billy-woods",
+    "wikipedia": "https://en.wikipedia.org/wiki/Billy_Woods"
+  },
+  "stats": [
+    {
+      "value": "10",
+      "label": "Songs analysed"
+    },
+    {
+      "value": "8",
+      "label": "Albums"
+    },
+    {
+      "value": "2012–2025",
+      "label": "Span"
+    },
+    {
+      "value": "12",
+      "label": "Toolkit moves"
+    }
+  ],
+  "songs": [
+    {
+      "title": "The Man Who Would Be King",
+      "project": "billy woods",
+      "year": 2012,
+      "part": "Whole song",
+      "genius": "https://genius.com/Billy-woods-the-man-who-would-be-king-lyrics",
+      "spotify": "https://open.spotify.com/track/58xGbBotMNGsahXauwLYF7",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=DGB2f0cKyQs",
+      "youtube_title": "The Man Who Would Be King"
+    },
+    {
+      "title": "Zulu Tolstoy",
+      "project": "billy woods",
+      "year": 2015,
+      "part": "Whole song",
+      "genius": "https://genius.com/Billy-woods-zulu-tolstoy-lyrics",
+      "spotify": "https://open.spotify.com/track/7jyZBgx82KwdtmsbmwsBOU",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=qVnfO0q_46E",
+      "youtube_title": "Zulu Tolstoy"
+    },
+    {
+      "title": "Superpredator",
+      "project": "billy woods & Blockhead",
+      "year": 2017,
+      "part": "Verses 1–2, chorus",
+      "genius": "https://genius.com/Billy-woods-superpredator-lyrics",
+      "spotify": "https://open.spotify.com/track/7vQbvop2QB4MXE1N5MOfE0",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=Q8Cuuwxqxmk",
+      "youtube_title": "Superpredator"
+    },
+    {
+      "title": "Rehearse with Ornette",
+      "project": "Armand Hammer",
+      "year": 2018,
+      "part": "Hook, Verse 1",
+      "genius": "https://genius.com/Armand-hammer-rehearse-with-ornette-lyrics",
+      "spotify": "https://open.spotify.com/track/385AsCjsbnHaJ5ABEFTpe2",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=BPtVEVzXWvU",
+      "youtube_title": "Armand Hammer - Rehearse with Ornette (Official Audio)"
+    },
+    {
+      "title": "Spongebob",
+      "project": "billy woods & Kenny Segal",
+      "year": 2019,
+      "part": "Whole song",
+      "genius": "https://genius.com/Billy-woods-and-kenny-segal-spongebob-lyrics",
+      "spotify": "https://open.spotify.com/track/1OPeLwCz1MqeRITVzNy2Qw",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=83F4JpVu61k",
+      "youtube_title": "billy woods + kenny segal \"spongebob\""
+    },
+    {
+      "title": "Western Education Is Forbidden",
+      "project": "billy woods",
+      "year": 2019,
+      "part": "Verses 1–2, chorus",
+      "genius": "https://genius.com/Billy-woods-western-education-is-forbidden-lyrics",
+      "spotify": "https://open.spotify.com/track/5yd0NXFFEXKD4v8eI4kfkH",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=CqsNX3K_6P8",
+      "youtube_title": "billy woods \"Western Education Is Forbidden\" feat. Fielded"
+    },
+    {
+      "title": "Falling out the Sky",
+      "project": "Armand Hammer & The Alchemist",
+      "year": 2021,
+      "part": "Verse 2",
+      "genius": "https://genius.com/Armand-hammer-and-the-alchemist-falling-out-the-sky-lyrics",
+      "spotify": "https://open.spotify.com/track/6ms5viqVXCKPC724LWIj6S",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=ctmTme9cG74",
+      "youtube_title": "Armand Hammer & The Alchemist  \"Falling Out the Sky\" feat. Earl Sweatshirt"
+    },
+    {
+      "title": "Asylum",
+      "project": "billy woods",
+      "year": 2022,
+      "part": "Whole song",
+      "genius": "https://genius.com/Billy-woods-asylum-lyrics",
+      "spotify": "https://open.spotify.com/track/1x1madOc1HajmqGA50fkTR",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=8KcI1lp90GA",
+      "youtube_title": "billy woods  - Asylum (Official Audio)"
+    },
+    {
+      "title": "Soft Landing",
+      "project": "billy woods & Kenny Segal",
+      "year": 2023,
+      "part": "Whole song",
+      "genius": "https://genius.com/Billy-woods-and-kenny-segal-soft-landing-lyrics",
+      "spotify": "https://open.spotify.com/track/3b8kis7hYfku3XDVW06ZZs",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=KyYQcms0Shg",
+      "youtube_title": "billy woods & Kenny Segal - Soft Landing (Official Video)"
+    },
+    {
+      "title": "Corinthians",
+      "project": "billy woods",
+      "year": 2025,
+      "part": "Verses 1–2",
+      "genius": "https://genius.com/Billy-woods-corinthians-lyrics",
+      "spotify": "https://open.spotify.com/track/1nyWOn19RBU0J9LIzgfNJK",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=jsccMRqKVmY",
+      "youtube_title": "Corinthians"
+    }
+  ],
+  "image": {
+    "url": "https://i.scdn.co/image/ab6761610000e5eb5175bd62c4f1c1d8436a0a16",
+    "source": "Spotify",
+    "source_url": "https://open.spotify.com/artist/39vtb2iiz3079nqfL5nfFc"
+  }
+}
