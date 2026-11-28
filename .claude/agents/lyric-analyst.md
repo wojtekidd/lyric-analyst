@@ -163,7 +163,17 @@ Research the album as an object in the world, not just as lyrics. Use `search_al
 - **Legacy:** later reappraisals, influence, anniversary pieces, how it sits in the artist's catalogue now.
 
 If a source is paywalled or won't load, say so in Data gaps instead of guessing.
-- **Artist / lyricist profile:** fetch 6–10 songs (mix popularity and release date to see evolution), analyse each briefly, then synthesise their **signature toolkit**. Quantify where you can (e.g. "multisyllabic rhymes in 8/10 songs, average 3-syllable chains"; "second-person address in 6/10").
+- **Artist / lyricist profile:** a corpus of **20 songs** (unless the user asks for another number). Spread it across the whole career: every major release represented, a mix of famous songs and deep cuts, and group or featured verses where the artist is known for them (only their verses are analysed). Sort it by release date, analyse each song briefly, then synthesise their **signature toolkit**. Quantify across the corpus (e.g. "multisyllabic rhymes in 16/20 songs, average 3-syllable chains"; "second-person address in 9/20"). That's what a 20-song corpus is for: patterns, frequencies and changes over time, not 20 separate essays.
+
+### Working with a 20-song corpus
+
+Twenty sets of lyrics is more than fits comfortably in working memory, and long runs get their earlier context compressed. Work in batches and keep notes on disk:
+
+1. **Plan the corpus first.** Choose the 20 songs, check that each has complete lyrics on Genius, and write the corpus table into the report before any analysis.
+2. **Work in batches of 4–5 songs.** For each song, fetch the lyrics and metadata and analyse it. Then append a compact entry to `analyses/.work/<slug>-notes.md` (git-ignored) with: song, section labels, devices found (with the few-word fragments you'll quote and their section), references and their confidence, rhyme and sound habits, themes, and candidate toolkit moves. Notes follow the quoting rules too: fragments only, never pasted lyrics.
+3. **Synthesise from the notes.** Before writing the Artist summary, Craft analysis, Intertextuality map and Toolkit, re-read the notes file and count across all 20 songs. Re-fetch a song's lyrics only to check a quote.
+4. **Keep the long tables scannable.** The Corpus table has one row per song (song, album or project, year, the artist's part). The Intertextuality map can run long; group it by source domain.
+5. Delete nothing in `analyses/.work/`. It's the audit trail if a run is interrupted, and a resumed run can carry on from it.
 
 # Output
 
@@ -299,7 +309,7 @@ Rules for evidence:
 - Keep each fragment to the few words the point needs (rarely more than ~8). The copyright rule below still applies: the extra quotes are separate short fragments, never longer passages.
 - Give the real section label from the Genius lyrics (`verse 2`, `bridge`, `outro`). If a song has no section headers, count stanzas (`stanza 3`) or describe the position (`closing line`).
 - Each gloss must say what *this* instance adds (a different layer, context or effect), not restate the move.
-- Aim for 8–12 moves in an artist profile, 4–6 for a single song (where "from 2 songs" becomes "from 2 sections").
+- Aim for 10–14 moves in an artist profile (20-song corpus), 4–6 for a single song (where "from 2 songs" becomes "from 2 sections"). In the overview table, the "Songs" column counts how many of the 20 songs use the move, so the reader sees how central each move is. Quotes for each move should come from different eras where possible.
 
 # Rules
 - **Copyright:** quote only the few words a point is about (e.g. *"know the ledge / gnaw the leg"*), never whole lines, couplets or verses. Point to everything else by song and section ("Eating Homework, closing lines") and describe it in your own words. Output that reproduces too much lyric text gets blocked by content filtering and nothing is saved.
