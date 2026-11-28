@@ -91,19 +91,34 @@ def collect(root):
         })
     # group analyses by artist; newest analysis first within and across artists
     groups = {}
+    order = {"artist": 0, "album": 1, "song": 2}
     for e in sorted(entries, key=lambda e: e["date"], reverse=True):
         groups.setdefault(e["artist"].casefold(), []).append(e)
-    return sorted(groups.values(), key=lambda g: g[0]["date"], reverse=True), len(entries)
+    for g in groups.values():  # within a card: artist profile, then albums, then songs (newest first in each)
+        g.sort(key=lambda e: order[kind_of(e["data"])])
+    return sorted(groups.values(), key=lambda g: max(e["date"] for e in g), reverse=True), len(entries)
 
 
 def rel(p, root):
     return p.relative_to(root).as_posix() if p else ""
 
 
+KIND_LABEL = {"artist": "Artist profile", "album": "Album", "song": "Song"}
+
+
+def kind_of(d):
+    k = (d.get("kind") or "").lower()
+    if k in KIND_LABEL:
+        return k
+    sc = (d.get("scope") or "").lower()
+    return "album" if sc.startswith("album") else "song" if sc.startswith("song") else "artist"
+
+
 def card(group, root):
-    lead = group[0]
+    # lead = the artist profile if there is one (its photo, thesis and link front the card), else the newest report
+    lead = next((e for e in group if kind_of(e["data"]) == "artist"), group[0])
     d = lead["data"]
-    photo_entry = next((e for e in group if e["photo"]), None)
+    photo_entry = lead if lead["photo"] else next((e for e in group if e["photo"]), None)
     initials = "".join(w[0] for w in lead["artist"].split()[:2]).upper()
     if photo_entry:
         img = (f'<img src="{esc(rel(photo_entry["photo"], root))}" alt="{esc(lead["artist"])}">')
@@ -111,7 +126,7 @@ def card(group, root):
         img = f'<span class="initials">{esc(initials)}</span>'
     href = rel(lead["page"] or lead["md"], root)
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in d.get("tags", [])[:4])
-    n_songs = sum(len(e["data"].get("songs", [])) for e in group)
+    n_songs = len({s.get("title", "").casefold() for e in group for s in e["data"].get("songs", [])})
     analyses = []
     for e in group:
         links = []
@@ -119,7 +134,11 @@ def card(group, root):
             links.append(f'<a href="{esc(rel(e["page"], root))}">Profile</a>')
         if e["md"]:
             links.append(f'<a class="dim" href="{esc(rel(e["md"], root))}">Markdown</a>')
-        analyses.append(f'<li><span>{esc(e["data"].get("scope", "Analysis"))}</span>'
+        k = kind_of(e["data"])
+        label = e["data"].get("scope", "Analysis")
+        if k != "artist" and e["data"].get("subject"):
+            label = f'{KIND_LABEL[k]} · {e["data"]["subject"]}' + (f' ({e["data"]["year"]})' if e["data"].get("year") else "")
+        analyses.append(f'<li class="k-{k}"><span>{esc(label)}</span>'
                         f'<span class="when">{esc(e["date"])}</span>{" ".join(links)}</li>')
     search = " ".join([lead["artist"], d.get("real_name", ""), " ".join(d.get("tags", [])),
                        " ".join(s.get("project", "") + " " + s.get("title", "") for e in group for s in e["data"].get("songs", []))])
@@ -140,7 +159,7 @@ def card(group, root):
 def build_index(root="."):
     root = Path(root).resolve()
     groups, n_reports = collect(root)
-    n_songs = sum(len(e["data"].get("songs", [])) for g in groups for e in g)
+    n_songs = len({(e["artist"].casefold(), s.get("title", "").casefold()) for g in groups for e in g for s in e["data"].get("songs", [])})
     cards = "".join(card(g, root) for g in groups) or \
         '<p class="empty">No analyses yet. Ask the lyric-analyst agent to profile an artist or a song.</p>'
     updated = max((e["date"] for g in groups for e in g if e["date"]), default="")
@@ -224,6 +243,8 @@ input[type=search]:focus {{ border-color: var(--accent); }}
 .analyses {{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }}
 .analyses li {{ display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }}
 .analyses li span:first-child {{ color: #d6d2cb; flex: 1 1 100%; }}
+.analyses li.k-album span:first-child, .analyses li.k-song span:first-child {{ padding-left: 14px; position: relative; }}
+.analyses li.k-album span:first-child::before, .analyses li.k-song span:first-child::before {{ content: "↳"; position: absolute; left: 0; color: var(--faint); }}
 .analyses .when {{ font: 11px var(--mono); color: var(--faint); }}
 .analyses a {{ font-weight: 500; text-decoration: none; }}
 .analyses a:hover {{ text-decoration: underline; }}

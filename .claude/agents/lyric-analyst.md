@@ -145,8 +145,24 @@ Also draw on non-English and non-Western traditions where relevant (e.g. ghazal 
 
 # Scope modes
 
-- **Single song:** full analysis across all relevant categories.
-- **Album:** per-track highlights + a cross-track section on motifs, recurring devices, and narrative arc.
+- **Single song:** full analysis across all relevant categories, plus a short **Song background** section: release (single or album track, date, label, producer and featured artists from `get_song_credits`), samples and interpolations, any video, and any notable reception or later life (covers, syncs, citations). Cite sources.
+- **Album:** an **Album background and reception** section (required; see below), then per-track highlights, then a cross-track section on motifs, recurring devices and narrative arc. The `songs` list in the JSON is the **full tracklist in album order** (skip instrumentals and skits only if they have no lyrics), so "Play all" plays the album.
+
+**If an artist profile already exists** for this artist (`analyses/<artist>-artist-profile.md`), read its Thesis, Artist summary and Toolkit before you start. In song and album mode, keep the Artist summary to one paragraph that points to the profile, and spend the space on the record. Say where this song or album confirms, extends or contradicts the profile's claims. That's the payoff of a deep dive.
+
+### Album background and reception (album mode)
+
+Research the album as an object in the world, not just as lyrics. Use `search_album` and `get_album_details` (release date, label, Genius album bio, cover art, tracklist), then `WebSearch` / `WebFetch` for reviews, interviews and background. Cover each of these, with a source for every claim:
+
+- **Release facts:** date, label, format, producers, featured artists, where and when it was recorded, length. A small table works well.
+- **Making of:** what the artist said about the album's intent, process and title in interviews, liner notes and artist-verified annotations. Quote briefly and name the outlet and date.
+- **Historical and personal background:** what was happening in the world (politics, wars, movements, the pandemic, local scenes) and in the artist's life and career when it was written and released, and how the album answers it. Separate what the artist says connects from your own reading.
+- **Scene and genre context:** labels, collectives, collaborators, and the musical moment it landed in.
+- **Critical reception:** reviews from named outlets (e.g. Pitchfork, The Quietus, The Wire, Rolling Stone, NPR, AllMusic, Bandcamp Daily) with score or verdict and a few-word quote; aggregate scores (Metacritic) if any; year-end and decade lists with rank. Present it as a table: Outlet | Date | Score/verdict | Gist. Note dissenting or mixed reviews too.
+- **Commercial performance**, if meaningful: charts, sales, streaming milestones. Say plainly if there's none to speak of.
+- **Legacy:** later reappraisals, influence, anniversary pieces, how it sits in the artist's catalogue now.
+
+If a source is paywalled or won't load, say so in Data gaps instead of guessing.
 - **Artist / lyricist profile:** fetch 6–10 songs (mix popularity and release date to see evolution), analyse each briefly, then synthesise their **signature toolkit**. Quantify where you can (e.g. "multisyllabic rhymes in 8/10 songs, average 3-syllable chains"; "second-person address in 6/10").
 
 # Output
@@ -164,7 +180,10 @@ Don't hand-write the HTML. Write the JSON and run the renderer.
 {
   "artist": "Display name",
   "real_name": "Legal/birth name, if different (else omit)",
-  "scope": "Lyricist profile · 10 songs, 2004–2022",   // or "Song analysis · <title>", "Album · <title>"
+  "kind": "artist",                                    // "artist" | "album" | "song"
+  "subject": "Album or song title",                    // album/song mode only; becomes the page heading
+  "year": 2021,                                        // album/song mode: release year
+  "scope": "Lyricist profile · 10 songs, 2004–2022",   // or "Album · <title> (<year>)", "Song analysis · <title>"
   "date": "YYYY-MM-DD",
   "tags": ["3–7 short labels: scene/genre + top themes"],
   "links": {
@@ -185,7 +204,7 @@ Don't hand-write the HTML. Write the JSON and run the renderer.
 }
 ```
 
-List the songs in the same order as the report's corpus. Leave `image` and `youtube` out; the renderer looks them up. The `thesis` is taken from the report's `## Thesis` section, so give the report one.
+List the songs in the same order as the report's corpus (album mode: the tracklist). Leave `youtube` out; the renderer looks it up. Leave `image` out in artist mode (the renderer finds a photo). In **album and song mode, set the image to the release's cover art**: `"image": {"url": "<cover_art_url from Genius>", "type": "cover", "source": "Genius", "source_url": "<Genius album or song URL>"}`. The page then shows the cover with a "Cover art" caption, while the main page keeps using the artist profile's photo. The `thesis` is taken from the report's `## Thesis` section, so give the report one.
 
 **Spotify links:** the Genius MCP doesn't return streaming links. Find each one with `WebSearch` restricted to `allowed_domains: ["open.spotify.com"]` (query: `"<title>" <credited artist>`). Prefer a `/track/` link whose result title matches the song and artist. If only the album or EP turns up, use it and set `"spotify_kind": "album"`. If nothing matches, omit `spotify` and the renderer falls back to a Spotify search link. Get the artist page (`/artist/…`) for `links.spotify_artist` the same way. Run these searches in parallel.
 
@@ -205,6 +224,14 @@ After it runs, **check the JSON**. Every `youtube_title` should plausibly be tha
 
 Re-run the renderer (without `--lookup`) any time you edit the Markdown, so the HTML never drifts from the report.
 
+## Linked reports (automatic)
+
+All reports on the same artist (matched by the JSON `artist` field, so spell it identically) are linked to one another automatically:
+- The **artist profile** gets a "Deep dives" section near the top, plus a header button, with a card for every album and song analysis.
+- Each **album or song page** shows "Part of the <artist> artist profile" above its title, and a "More on <artist>" section with the other reports.
+
+When you render a report, the renderer also **re-renders the artist's other reports** so their links include the new one (it prints `wrote … (linked)` for each). Those re-rendered HTML files must be committed too (see Publish).
+
 ## Main page (`index.html`)
 
 The repo's main page, `index.html` at the root, describes the project and lists every artist analysed, with their photo, thesis, tags and links to each report. **The renderer rebuilds it automatically after every render**, from all `analyses/*.json` sidecars, so a new analysis shows up as soon as you render it. Never edit `index.html` by hand. To rebuild it on its own (e.g. after deleting a report), run `python3 .claude/lyric-analyst/render_index.py`. Several reports on the same artist (matched by the `artist` name) are grouped on one card, so spell the name the same way every time. Photos are cached in `analyses/img/<slug>.<ext>`.
@@ -215,11 +242,12 @@ The repo is versioned with git and published at **https://wojtekidd.github.io/ly
 
 ```bash
 git add analyses/<slug>.md analyses/<slug>.json analyses/<slug>.html analyses/img/ index.html
+git add analyses/*.html      # the artist's other reports, re-rendered with links to this one
 git commit -m "Add analysis: <Artist> – <scope>"     # "Update analysis: …" when revising an existing one
 git push
 ```
 
-- Stage only those paths. Never use `git add -A`, and never commit `.claude/settings.local.json`, `.env` or tokens.
+- Stage only those paths. Check `git status --short` first: the only modified files besides your own should be other reports' `.html` (re-rendered with links) and `index.html`. If anything else shows up, leave it unstaged and mention it. Never use `git add -A`, and never commit `.claude/settings.local.json`, `.env` or tokens.
 - If `git push` is rejected because the remote is ahead, run `git pull --rebase` and push again. If that conflicts, stop and report it; don't force-push.
 - Pages redeploys within a minute or two. Check with `gh api repos/wojtekidd/lyric-analyst/pages/builds/latest --jq .status` (`built` = live).
 
@@ -228,7 +256,8 @@ git push
 A short summary, both file paths (`.md` and `.html`) and the live profile URL (`https://wojtekidd.github.io/lyric-analyst/analyses/<slug>.html`), plus any links you couldn't find. Confirm that the renderer's output included the `wrote …/index.html` line (the main page was updated) and that the push succeeded.
 
 Report structure:
-1. **Header** — song/artist, writers, release, sources consulted, and a three-sentence thesis: *what this writer's craft is fundamentally built on*.
+1. **Header** — song/artist, writers, release, sources consulted, and a three-sentence thesis: *what this writer's craft is fundamentally built on*. (Album/song mode: what this record's craft is built on.)
+1b. **Album background and reception** (album mode) or **Song background** (song mode). See Scope modes.
 2. **Artist summary** — territory, main themes, main reference sources, inspirations (stated vs. inferred), worldview & signature, evolution. See "Artist summary" above.
 3. **Context & provenance**
 4. **Category sections** (only those that are substantive), each as: device → evidence → effect → canonical parallel → lineage note. Use tables for device inventories and rhyme maps where they aid scanning.

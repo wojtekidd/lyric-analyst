@@ -27,6 +27,9 @@ from pathlib import Path
 
 import markdown
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_index import thesis_of, first_sentences  # noqa: E402
+
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh) lyric-analyst-profile/1.0", "Accept-Language": "en"}
 
 
@@ -125,9 +128,13 @@ def lookup(data):
 IMG_EXT = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
 
 
-def image_data_uri(url, cache_base=None):
+def image_data_uri(url, cache_base=None, prefer_cache=False):
     """Fetch the photo, embed it as a data URI and, if cache_base is given (analyses/img/<slug>),
-    save a copy there for the main index page."""
+    save a copy there for the main index page. prefer_cache reuses that copy instead of downloading."""
+    if prefer_cache and cache_base is not None:
+        for c in sorted(cache_base.parent.glob(cache_base.name + ".*")):
+            ctype = {v: k for k, v in IMG_EXT.items()}.get(c.suffix[1:], "image/jpeg")
+            return f"data:{ctype};base64,{base64.b64encode(c.read_bytes()).decode()}"
     try:
         raw, ctype = fetch(url)
         if not ctype.startswith("image/"):
@@ -225,6 +232,10 @@ def play_all_url(ids):
     return "https://www.youtube.com/watch_videos?video_ids=" + ",".join(ids) if ids else ""
 
 
+def play_label(n):
+    return "Play the song" if n == 1 else f"Play all {n} songs"
+
+
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>'
 
 
@@ -249,7 +260,7 @@ def render_player(songs):
         <div id="yt-frame"></div>
         <a class="play-big" href="{esc(play_all_url(ids))}" target="_blank" rel="noopener" data-play="0">
           <span class="pb-icon">{PLAY_SVG}</span>
-          <span class="pb-text">Play all {len(ids)} songs<small>in order, right here</small></span>
+          <span class="pb-text">{play_label(len(ids))}<small>in order, right here</small></span>
         </a>
       </div>
       <div class="queue-wrap">
@@ -301,9 +312,70 @@ def render_songs(songs):
   </section>"""
 
 
-def build_toc(body_html, has_songs):
+KIND_LABEL = {"artist": "Artist profile", "album": "Album", "song": "Song"}
+KIND_ORDER = {"artist": 0, "album": 1, "song": 2}
+
+
+def kind_of(data):
+    k = (data.get("kind") or "").lower()
+    if k in KIND_LABEL:
+        return k
+    scope = (data.get("scope") or "").lower()
+    return "album" if scope.startswith("album") else "song" if scope.startswith("song") else "artist"
+
+
+def find_related(md_path, data):
+    """Other reports in the same folder about the same artist (matched on the JSON 'artist' field)."""
+    me = md_path.resolve()
+    artist = (data.get("artist") or "").casefold()
+    out = []
+    for jp in sorted(md_path.parent.glob("*.json")):
+        md = jp.with_suffix(".md")
+        if md.resolve() == me or not md.exists():
+            continue
+        try:
+            d = json.loads(jp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if (d.get("artist") or "").casefold() != artist or not artist:
+            continue
+        out.append({"slug": jp.stem, "data": d, "kind": kind_of(d), "md": md,
+                    "thesis": first_sentences(thesis_of(d, md), 200)})
+    out.sort(key=lambda r: (KIND_ORDER[r["kind"]], -int(r["data"].get("year") or 0), r["data"].get("date", "")))
+    return out
+
+
+def render_related(related, kind, artist):
+    if not related:
+        return ""
+    cards = []
+    for r in related:
+        d = r["data"]
+        title = d.get("subject") or (artist if r["kind"] == "artist" else d.get("scope", r["slug"]))
+        year = f" · {d['year']}" if d.get("year") else ""
+        cards.append(f"""
+      <a class="rel {r['kind']}" href="{esc(r['slug'])}.html">
+        <span class="rel-kind">{KIND_LABEL[r['kind']]}{esc(year)}</span>
+        <span class="rel-title">{esc(title)}</span>
+        <span class="rel-thesis">{esc(r['thesis'])}</span>
+        <span class="rel-go">Read the analysis &rarr;</span>
+      </a>""")
+    head = (f"Deep dives: {artist}'s albums and songs" if kind == "artist"
+            else f"More on {artist}")
+    return f"""
+  <section class="related" id="related">
+    <h2>{esc(head)}</h2>
+    <div class="rel-grid">{''.join(cards)}
+    </div>
+  </section>"""
+
+
+def build_toc(body_html, has_songs, has_related=False):
     items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
     lis = []
+    if has_related:
+        lis.append('<li><a href="#related">Deep dives</a></li>' if has_related == "artist"
+                   else '<li><a href="#related">More on this artist</a></li>')
     if has_songs:
         lis.append('<li><a href="#listen">Listen</a></li>')
     for anchor, label in items:
@@ -311,7 +383,7 @@ def build_toc(body_html, has_songs):
     return "\n".join(lis)
 
 
-def render(data, md_text, img_cache=None):
+def render(data, md_text, img_cache=None, related=(), prefer_cache=False):
     title, meta, thesis_md, body_md = split_report(md_text)
     artist = data.get("artist") or title
     real = data.get("real_name")
@@ -321,13 +393,15 @@ def render(data, md_text, img_cache=None):
 
     img = data.get("image") or {}
     if img.get("url"):
-        src = image_data_uri(img["url"], img_cache)
+        src = image_data_uri(img["url"], img_cache, prefer_cache)
         credit_bits = [b for b in [img.get("author"), img.get("license"), img.get("source")] if b]
         credit = " · ".join(esc(b) for b in credit_bits)
         if img.get("source_url"):
             credit = f'<a href="{esc(img["source_url"])}" target="_blank" rel="noopener">{credit or "source"}</a>'
-        photo = f"""<figure class="portrait"><img src="{src}" alt="Portrait of {esc(artist)}">
-        <figcaption>Photo: {credit}</figcaption></figure>"""
+        is_cover = img.get("type") == "cover"
+        alt = f"Cover art of {data.get('subject') or artist}" if is_cover else f"Portrait of {artist}"
+        photo = f"""<figure class="portrait{' cover' if is_cover else ''}"><img src="{src}" alt="{esc(alt)}">
+        <figcaption>{'Cover art' if is_cover else 'Photo'}: {credit}</figcaption></figure>"""
     else:
         initials = "".join(w[0] for w in artist.split()[:2]).upper()
         photo = f'<figure class="portrait empty"><span>{esc(initials)}</span></figure>'
@@ -338,18 +412,29 @@ def render(data, md_text, img_cache=None):
     ids = [v for v in (video_id(x.get("youtube")) for x in data.get("songs", [])) if v]
     if ids:
         link_btns = (f'<a class="btn play-all" href="{esc(play_all_url(ids))}" target="_blank" rel="noopener" '
-                     f'data-play="0">{PLAY_SVG}Play all {len(ids)} songs</a> ') + link_btns
+                     f'data-play="0">{PLAY_SVG}{play_label(len(ids))}</a> ') + link_btns
     stats = "".join(f'<div class="stat"><b>{esc(s["value"])}</b><span>{esc(s["label"])}</span></div>'
                     for s in data.get("stats", []))
     tags = "".join(f"<span class=\"tag\">{esc(t)}</span>" for t in data.get("tags", []))
     songs_html = render_songs(data.get("songs", []))
-    toc = build_toc(body_html, bool(data.get("songs")))
+    kind = kind_of(data)
+    related_html = render_related(list(related), kind, artist)
+    toc = build_toc(body_html, bool(data.get("songs")), kind if related else False)
+    parent = next((r for r in related if r["kind"] == "artist"), None)
+    parent_html = (f'<p class="parent">Part of the <a href="{esc(parent["slug"])}.html">{esc(artist)} artist profile</a>'
+                   f'{f" · {len(related) - 1} more deep dive" + ("s" if len(related) != 2 else "") if len(related) > 1 else ""}</p>'
+                   if parent and kind != "artist" else "")
+    if kind == "artist" and related:
+        n = len(related)
+        link_btns += f' <a class="btn deep" href="#related">{n} deep dive{"s" if n != 1 else ""} &darr;</a>'
+    heading = data.get("subject") if kind != "artist" and data.get("subject") else artist
+    byline = f'<p class="real">by {esc(artist)}</p>' if heading != artist else (f'<p class="real">{esc(real)}</p>' if real else "")
     scope = data.get("scope", "Lyricist profile")
     generated = data.get("date", "")
 
     return TEMPLATE.format(
-        page_title=esc(f"{artist} · Lyric Profile"), artist=esc(artist),
-        real=f'<p class="real">{esc(real)}</p>' if real else "",
+        page_title=esc(f"{heading} · {artist} · Lyric Analyst" if heading != artist else f"{artist} · Lyric Profile"),
+        artist=esc(heading), real=byline, parent=parent_html, related=related_html,
         scope=esc(scope), tags=tags, thesis=thesis_html, photo=photo, link_btns=link_btns,
         stats=f'<div class="stats">{stats}</div>' if stats else "",
         meta=f'<ul class="meta">{meta_html}</ul>' if meta_html else "",
@@ -410,6 +495,25 @@ PLAYER_CSS = """
   .pb-text { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 10px; } }
+
+/* related reports */
+.parent { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); }
+.parent a { color: var(--accent); }
+.btn.deep { border-color: rgba(227,180,90,.4); color: var(--accent); }
+.btn.deep:hover { border-color: var(--accent); background: rgba(227,180,90,.08); color: var(--accent); }
+.related { margin-bottom: 56px; }
+.rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.rel { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; transition: border-color .15s, transform .15s; }
+.rel:hover { border-color: var(--line-2); border-left-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+.rel.artist { border-left-color: #f3cd82; }
+.rel.song { border-left-color: #9b8bd6; }
+.rel-kind { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.rel.song .rel-kind { color: #b3a6e6; }
+.rel-title { font: 600 21px/1.2 var(--serif); }
+.rel-thesis { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.rel-go { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: var(--accent); }
+.portrait.cover img { aspect-ratio: 1; filter: none; }
 
 /* toolkit moves */
 .toolkit .move { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px 22px; margin: 18px 0; }
@@ -642,7 +746,7 @@ footer {{ border-top: 1px solid var(--line); color: var(--faint); font: 12px var
   <div class="hero-inner">
     {photo}
     <div>
-      <p class="eyebrow">{scope}</p>
+      {parent}<p class="eyebrow">{scope}</p>
       <h1>{artist}</h1>
       {real}
       <div class="tags">{tags}</div>
@@ -658,6 +762,7 @@ footer {{ border-top: 1px solid var(--line); color: var(--faint); font: 12px var
   </ol></nav>
   <main>
     {meta}
+    {related}
     {songs}
     <article class="report">
 {body}
@@ -688,6 +793,7 @@ def main():
     ap.add_argument("--out", help="output HTML (default: same name, .html)")
     ap.add_argument("--lookup", action="store_true", help="fill missing image / YouTube / Spotify links, save JSON")
     ap.add_argument("--no-index", action="store_true", help="don't rebuild the main index.html afterwards")
+    ap.add_argument("--no-siblings", action="store_true", help="don't re-render the artist's other reports")
     a = ap.parse_args()
 
     md_path = Path(a.report)
@@ -703,11 +809,22 @@ def main():
         print(f"  saved {json_path}")
 
     img_cache = md_path.parent / "img" / md_path.stem
-    out_path.write_text(render(data, md_text, img_cache), encoding="utf-8")
+    related = find_related(md_path, data)
+    out_path.write_text(render(data, md_text, img_cache, related), encoding="utf-8")
     print(f"wrote {out_path}")
 
+    # Re-render the artist's other reports so their "Deep dives" / "More on" links include this one.
+    if not a.no_siblings:
+        for r in related:
+            sib_md = r["md"]
+            sib_related = find_related(sib_md, r["data"])
+            sib_out = sib_md.with_suffix(".html")
+            sib_out.write_text(render(r["data"], sib_md.read_text(encoding="utf-8"),
+                                      sib_md.parent / "img" / sib_md.stem, sib_related, prefer_cache=True),
+                               encoding="utf-8")
+            print(f"wrote {sib_out} (linked)")
+
     if not a.no_index:  # keep the repo's main page (index.html) in sync with every analysis
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         from render_index import build_index
         build_index(md_path.resolve().parent.parent)
 
