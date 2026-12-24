@@ -1,0 +1,267 @@
+{
+  "artist": "Zack de la Rocha",
+  "real_name": "Zacarías Manuel de la Rocha",
+  "kind": "artist",
+  "scope": "Lyricist profile · 20 songs, 1992–2016",
+  "date": "2026-12-24",
+  "tags": [
+    "Rage Against the Machine",
+    "rap-rock",
+    "political hip-hop",
+    "state violence",
+    "Chicano history",
+    "media and war"
+  ],
+  "links": {
+    "spotify_artist": "https://open.spotify.com/artist/1jKpNUjiz4KXgaAZD5FI9S",
+    "genius": "https://genius.com/artists/Zack-de-la-rocha",
+    "wikipedia": "https://en.wikipedia.org/wiki/Zack_de_la_Rocha"
+  },
+  "stats": [
+    {
+      "value": "20",
+      "label": "Songs analysed"
+    },
+    {
+      "value": "15 + 5",
+      "label": "RATM + other projects"
+    },
+    {
+      "value": "1992–2016",
+      "label": "Span"
+    },
+    {
+      "value": "13",
+      "label": "Toolkit moves"
+    }
+  ],
+  "songs": [
+    {
+      "title": "Bombtrack",
+      "project": "Rage Against the Machine",
+      "year": 1992,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-bombtrack-lyrics",
+      "spotify": "https://open.spotify.com/track/6cgACzCw1TtkZx7hMxEPsl",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=MUaL1FnotRQ",
+      "youtube_title": "Rage Against The Machine - Bombtrack (Official Video)"
+    },
+    {
+      "title": "Killing in the Name",
+      "project": "Rage Against the Machine",
+      "year": 1992,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-killing-in-the-name-lyrics",
+      "spotify": "https://open.spotify.com/track/1ktpVhNULxsBMFpbBHV3oD",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=bWXazVhlyxQ",
+      "youtube_title": "Rage Against The Machine - Killing In The Name (Official HD Video)"
+    },
+    {
+      "title": "Bullet in the Head",
+      "project": "Rage Against the Machine",
+      "year": 1992,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-bullet-in-the-head-lyrics",
+      "spotify": "https://open.spotify.com/track/3uAuLBHFiWyHs14VTglcm7",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=kmZAsLMUuPw",
+      "youtube_title": "Rage Against The Machine - Bullet In the Head (Official HD Video)"
+    },
+    {
+      "title": "Know Your Enemy",
+      "project": "Rage Against the Machine",
+      "year": 1992,
+      "part": "Whole song (bridge sung by Maynard James Keenan excluded)",
+      "genius": "https://genius.com/Rage-against-the-machine-know-your-enemy-lyrics",
+      "spotify": "https://open.spotify.com/track/1XTGyfJeMiZXrZ1W3NolcB",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=JukTvlrh-Wk",
+      "youtube_title": "Rage Against The Machine - Know Your Enemy (Official Audio)"
+    },
+    {
+      "title": "Wake Up",
+      "project": "Rage Against the Machine",
+      "year": 1992,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-wake-up-lyrics",
+      "spotify": "https://open.spotify.com/track/2QiqwOVUctPRVggO9G1Zs5",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=4lzqUe1Qfec",
+      "youtube_title": "Rage Against The Machine - Wake Up (Official Audio)"
+    },
+    {
+      "title": "Vietnow",
+      "project": "Rage Against the Machine",
+      "year": 1996,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-vietnow-lyrics",
+      "spotify": "https://open.spotify.com/track/0RtLh5u2GbBkMsloRYCynY",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=ffV7z5JdIRM",
+      "youtube_title": "Rage Against The Machine - Vietnow (Official Audio)"
+    },
+    {
+      "title": "People of the Sun",
+      "project": "Rage Against the Machine",
+      "year": 1996,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-people-of-the-sun-lyrics",
+      "spotify": "https://open.spotify.com/album/24E6rDvGDuYFjlGewp4ntF",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=scyC9A6o_Ts",
+      "youtube_title": "Rage Against The Machine - People of the Sun (Official HD Video)"
+    },
+    {
+      "title": "Bulls on Parade",
+      "project": "Rage Against the Machine",
+      "year": 1996,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-bulls-on-parade-lyrics",
+      "spotify": "https://open.spotify.com/track/1mjQfuj2qBcRXQZSoHUqUs",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=3L4YrGaR8E4",
+      "youtube_title": "Rage Against The Machine - Bulls On Parade (Official HD Video)"
+    },
+    {
+      "title": "Down Rodeo",
+      "project": "Rage Against the Machine",
+      "year": 1996,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-down-rodeo-lyrics",
+      "spotify": "https://open.spotify.com/track/72hs1s1lU5yE8Kslm9FiRh",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=qDZV8TdnCoo",
+      "youtube_title": "Rage Against The Machine - Down Rodeo (Official Audio)"
+    },
+    {
+      "title": "C.I.A. (Criminals in Action)",
+      "project": "Zack de la Rocha, KRS-One & The Last Emperor",
+      "year": 1998,
+      "part": "Verse 1 and hook line",
+      "genius": "https://genius.com/Zack-de-la-rocha-krs-one-and-the-last-emperor-cia-criminals-in-action-lyrics",
+      "spotify": "https://open.spotify.com/track/2ad8J2VCTv8Fp4Y10Jyd19",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=QXIqkZJzzIw",
+      "youtube_title": "Zack De La Rocha, KRS-One & The Last Emperor - C.I.A. (Criminals In Action)"
+    },
+    {
+      "title": "Testify",
+      "project": "Rage Against the Machine",
+      "year": 1999,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-testify-lyrics",
+      "spotify": "https://open.spotify.com/track/2nFOmO2M2tIJF4Cl17bnRg",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=Q3dvbM6Pias",
+      "youtube_title": "Rage Against The Machine - Testify (Official HD Video)"
+    },
+    {
+      "title": "Guerrilla Radio",
+      "project": "Rage Against the Machine",
+      "year": 1999,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-guerrilla-radio-lyrics",
+      "spotify": "https://open.spotify.com/track/1wsRitfRRtWyEapl0q22o8",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=Rm1nCYOZB-s",
+      "youtube_title": "Rage Against The Machine - Guerrilla Radio (Official HD Video)"
+    },
+    {
+      "title": "Calm Like a Bomb",
+      "project": "Rage Against the Machine",
+      "year": 1999,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-calm-like-a-bomb-lyrics",
+      "spotify": "https://open.spotify.com/album/2eia0myWFgoHuttJytCxgX",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=h2TLwwrLKbY",
+      "youtube_title": "Rage Against The Machine - Calm Like a Bomb (Official Audio)"
+    },
+    {
+      "title": "Sleep Now in the Fire",
+      "project": "Rage Against the Machine",
+      "year": 1999,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-sleep-now-in-the-fire-lyrics",
+      "spotify": "https://open.spotify.com/track/1MQTmpYOZ6fcMQc56Hdo7T",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=kl4wkIPiTcY",
+      "youtube_title": "Rage Against The Machine - Sleep Now in the Fire (Official HD Video)"
+    },
+    {
+      "title": "Born of a Broken Man",
+      "project": "Rage Against the Machine",
+      "year": 1999,
+      "part": "Whole song",
+      "genius": "https://genius.com/Rage-against-the-machine-born-of-a-broken-man-lyrics",
+      "spotify": "https://open.spotify.com/album/2eia0myWFgoHuttJytCxgX",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=HKhqo81W9mI",
+      "youtube_title": "Rage Against The Machine - Born of a Broken Man (Official Audio)"
+    },
+    {
+      "title": "Wild International",
+      "project": "One Day as a Lion",
+      "year": 2008,
+      "part": "Whole song",
+      "genius": "https://genius.com/One-day-as-a-lion-wild-international-lyrics",
+      "spotify": "https://open.spotify.com/track/47oZliHl6rjY2en9Tujkgc",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=6mKtt7F0rPU",
+      "youtube_title": "One Day As A Lion - \"Wild International\""
+    },
+    {
+      "title": "If You Fear Dying",
+      "project": "One Day as a Lion",
+      "year": 2008,
+      "part": "Whole song",
+      "genius": "https://genius.com/One-day-as-a-lion-if-you-fear-dying-lyrics",
+      "spotify": "https://open.spotify.com/track/5BipHpq7GI2lCEuEkUTKly",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=4lDEw7JAv44",
+      "youtube_title": "One Day As A Lion - \"If You Fear Dying\" (Full Album Stream)"
+    },
+    {
+      "title": "Close Your Eyes (And Count to Fuck)",
+      "project": "Run the Jewels feat. Zack de la Rocha",
+      "year": 2014,
+      "part": "Intro, chorus, Verse 5",
+      "genius": "https://genius.com/Run-the-jewels-close-your-eyes-and-count-to-fuck-lyrics",
+      "spotify": "https://open.spotify.com/track/69boulENxqb2MYuIDxlbFA",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=q6GyTBVAF4w",
+      "youtube_title": "Run The Jewels - Close Your Eyes And Count To F*ck feat. Zack De La Rocha (from Run The Jewels 2)"
+    },
+    {
+      "title": "Digging for Windows",
+      "project": "Zack de la Rocha",
+      "year": 2016,
+      "part": "Whole song",
+      "genius": "https://genius.com/Zack-de-la-rocha-digging-for-windows-lyrics",
+      "spotify": "https://open.spotify.com/track/1sdBPiPEKm2OHKybnx3wnA",
+      "spotify_kind": "track",
+      "youtube": "https://www.youtube.com/watch?v=CLishDbwy9c",
+      "youtube_title": "Zack de la Rocha - Digging For Windows (Official Audio)"
+    },
+    {
+      "title": "A Report to the Shareholders / Kill Your Masters",
+      "project": "Run the Jewels feat. Zack de la Rocha",
+      "year": 2016,
+      "part": "Part II, Verse 3",
+      "genius": "https://genius.com/Run-the-jewels-a-report-to-the-shareholders-kill-your-masters-lyrics",
+      "spotify": "https://open.spotify.com/album/3v2GjFB9V5kHgrOCXn3sI9",
+      "spotify_kind": "album",
+      "youtube": "https://www.youtube.com/watch?v=pg0byaqVaXo",
+      "youtube_title": "Run The Jewels - A Report To The Shareholders / Kill Your Masters | From The RTJ3 Album"
+    }
+  ],
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Zach_de_la_Rocha_at_2007_Coachella_Valley_Music_and_Arts_Festival.jpg",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Zach_de_la_Rocha_at_2007_Coachella_Valley_Music_and_Arts_Festival.jpg",
+    "author": "thetripwirenyc",
+    "license": "CC BY 2.0"
+  }
+}
